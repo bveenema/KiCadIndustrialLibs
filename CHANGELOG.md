@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tools/kicad-sym-lint-ignore.txt` ignores one rule on one symbol, and each line cites the issue that tracks the fix. The imported IDEM, Banner OTB, and StepperOnline pin-grid findings, and the iSV pin-length findings, cite issue #8. Delete a line when that symbol is redrawn. The transformer libraries cannot be ignored.
 - Merge symbols from Ben's standalone clone into this repository. Nothing already here was removed.
   `Safety-IDEM` gains `Safety Switch - Magnetic Non-Contact 2NC 1NO` (family base `SafetySwitch_Magnetic_Non-Contact_2NC_1NO`) and `Safety Switch - RFID Non-Contact BPF/BMF` (family base `SafetySwitch_RFID_Non-Contact_BPF-BMF`).
   `Safety-Banner` keeps its seven existing symbols and gains `OTB TouchButton NPN`, `OTB TouchButton PNP`, and `OTB TouchButton Relay`.
