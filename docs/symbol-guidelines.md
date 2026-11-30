@@ -186,7 +186,7 @@ this check. The lint cannot see a picture.
 
 `tools/kicad_sym_lint.py` checks the mechanical rules: fields at 0,0, pin
 grid, pin length, pin type, visible pin numbers, the inner end on the body,
-keywords, descriptions, manufacturer parts that extend a generic, and the
+keywords, descriptions, a named parent that is missing from the library, and the
 radius of a winding curl, manufacturer parts in a `*-IEC` library
 (`generic-lib-manufacturer`), datasheet links that are not a document
 (`datasheet-document`), windings on one baseline further apart than one grid

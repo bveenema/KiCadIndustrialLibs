@@ -10285,6 +10285,8 @@ pin-grid	symbol/VFD.kicad_sym	GS20(X)_AC_Drive#SG-
 pin-length	symbol/VFD.kicad_sym	GS20(X)_AC_Drive#SG-
 pin-grid	symbol/VFD.kicad_sym	GS20(X)_AC_Drive#SGND
 pin-length	symbol/VFD.kicad_sym	GS20(X)_AC_Drive#SGND
+pin-bidirectional	symbol/VFD.kicad_sym	GS20A-CM-ENETIP#CARD
+pin-length	symbol/VFD.kicad_sym	GS20A-CM-ENETIP#CARD
 datasheet-document	symbol/Bijur.kicad_sym	GreasePump_PM-3-Series_Return_120LB_9120
 datasheet-document	symbol/Bijur.kicad_sym	GreasePump_PM-3-Series_Return_120LB_F302
 datasheet-document	symbol/Bijur.kicad_sym	GreasePump_PM-3-Series_Return_35LB_9035
