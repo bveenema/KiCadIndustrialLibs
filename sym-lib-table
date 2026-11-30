@@ -19,6 +19,7 @@
 	(lib (name "Motor-IEC") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Motor-IEC.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Motor-JVL") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Motor-JVL.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Motor-RoboClaw") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Motor-RoboClaw.kicad_sym") (options "") (descr "Industrial control panel symbols"))
+	(lib (name "Motor-StepperOnline") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Motor-StepperOnline.kicad_sym") (options "") (descr "StepperOnline integrated servo motors"))
 	(lib (name "Motor-Teknic") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Motor-Teknic.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Network") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Network.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Network-BrainBox") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Network-BrainBox.kicad_sym") (options "") (descr "Industrial control panel symbols"))
