@@ -35,6 +35,8 @@
 	(lib (name "PLC-Waveshare") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/PLC-Waveshare.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Panel") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Panel.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Panel-AutomationDirect") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Panel-AutomationDirect.kicad_sym") (options "") (descr "Industrial control panel symbols"))
+	(lib (name "Passive-AutomationDirect") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Passive-AutomationDirect.kicad_sym") (options "") (descr "AutomationDirect ECX panel potentiometers"))
+	(lib (name "Passive-IEC") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Passive-IEC.kicad_sym") (options "") (descr "Generic IEC potentiometer symbols"))
 	(lib (name "Pneumatic") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Pneumatic.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Pneumatic-SMC") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Pneumatic-SMC.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Power-AutomationDirect") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Power-AutomationDirect.kicad_sym") (options "") (descr "AutomationDirect WEG manual motor protectors"))
