@@ -57,8 +57,11 @@ manufacturer part in a `*-IEC` library.
 
 `extends` only works inside one file, so a manufacturer part cannot extend a
 generic in a `*-IEC` library. In the manufacturer library, draw a family base
-symbol with no `MFG` or `MPN`. It may copy the generic's graphics. Each
-orderable part extends that base and only overrides properties. The same
+symbol with no `MFG` or `MPN` when two or more orderable parts share that
+drawing. It may copy the generic's graphics. Each of those parts extends the
+base and only overrides properties. A single orderable part stands alone: it
+carries `MFG` and `MPN` and does not extend a one-child base. `extends` still
+requires the named parent to exist in the same file. The shared-drawing
 pattern is in `Indication-AutomationDirect` and `Indication-Banner`.
 
 Name a manufacturer part after the manufacturer's own model designation, the

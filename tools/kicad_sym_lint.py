@@ -5,8 +5,9 @@ Checks .kicad_sym libraries for the symbol rules used on new IEC parts:
 reference and value centered at 0,0; keywords filled in; descriptions that
 do not mention where a symbol came from; pins on a 200 mil (5.08 mm) grid,
 150 mil (3.81 mm) long, bidirectional, with numbers shown and the inner end
-on the body; winding curls at an approved radius; manufacturer parts
-extend a generic symbol in the same library; manufacturer parts stay out of
+on the body; winding curls at an approved radius; a symbol that names a
+parent needs that parent in the same library; a single orderable part
+stands alone; manufacturer parts stay out of
 *-IEC libraries; a datasheet link is a document, not a web page; separate
 windings on one baseline sit no more than one grid step apart (two grid
 steps when the symbol has only two winding sections). A winding
@@ -105,7 +106,7 @@ MESSAGES = {
     "pin-length": "Pin length must be 3.81 mm (150 mil). PLC and panel IO symbols may use 7.62 mm (300 mil).",
     "keywords": "Fill in ki_keywords.",
     "description": "Write a description, and do not say what the symbol was derived from.",
-    "extends-parent": "A manufacturer symbol extends a generic symbol in the same library. The parent has to exist.",
+    "extends-parent": "A symbol that extends another needs that parent in the same library.",
     "pin-number-visible": "Show pin numbers. Do not hide pin_numbers.",
     "pin-end-on-body": "The inner end of this pin does not meet the symbol body.",
     "pin-bidirectional": "Use bidirectional pins rather than passive, input, or output.",
@@ -878,14 +879,11 @@ def check_symbol(path, symbol, where_file, findings):
     datasheet = prop_value(symbol, "Datasheet").strip()
     if not datasheet_ok(datasheet):
         findings.append(Finding("datasheet-document", where_file, name))
-    if mpn or mfg:
-        if not parent_name:
-            findings.append(Finding("extends-parent", where_file, name))
-    if parent_name:
-        # Filled in by the caller once the library index is known. Marker only.
-        symbol_parent = (path, parent_name)
-        if symbol_parent[1] == name:
-            findings.append(Finding("extends-parent", where_file, name + "#self"))
+    # A single orderable part stands alone. extends-parent only checks that
+    # a named parent exists (see check_parents) and that a symbol does not
+    # extend itself. A base is drawn only when two or more parts share it.
+    if parent_name and parent_name == name:
+        findings.append(Finding("extends-parent", where_file, name + "#self"))
 
     if hidden_pin_numbers(symbol):
         findings.append(Finding("pin-number-visible", where_file, name))

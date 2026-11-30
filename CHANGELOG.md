@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `Fuse-IEC` (`Fuse_1P`, `Fuse_2P`, `Fuse_3P`) and the Class CC holders `EHCC1DIU`, `LFPSC002ID_LFPSC0002ZXID`, `CHCC1DU`, `CHCC2DU`, and `CHCC3DU`, plus the Class T block `T60030-3SR`. The symbol is the fuse. `MFG` and `MPN` are the holder, and the cartridge is `Fuse_Mfr` / `Fuse_MPN`. A multi-pole holder is one multi-unit symbol. `T60030-3SR` carries the Edison `TJS15-1` cartridge as the filled example for the GS23-41P0 line fuses. `sym-lib-table` lists the libraries through `${KICAD_INDUSTRIAL_LIBS}`.
+- A single orderable part stands alone. `extends-parent` checks that a named parent exists. A family base is for two or more parts that share the drawing.
 - `tools/kicad-sym-lint-ignore.txt` ignores one rule on one symbol, and each line cites the issue that tracks the fix. The imported IDEM, Banner OTB, and StepperOnline pin-grid findings, and the iSV pin-length findings, cite issue #8. Delete a line when that symbol is redrawn. The transformer libraries cannot be ignored.
 - Merge symbols from Ben's standalone clone into this repository. Nothing already here was removed.
   `Safety-IDEM` gains `Safety Switch - Magnetic Non-Contact 2NC 1NO` (family base `SafetySwitch_Magnetic_Non-Contact_2NC_1NO`) and `Safety Switch - RFID Non-Contact BPF/BMF` (family base `SafetySwitch_RFID_Non-Contact_BPF-BMF`).
