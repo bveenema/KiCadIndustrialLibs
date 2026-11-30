@@ -219,18 +219,7 @@
 		(symbol "782-2C-24D_2_1"
 			(unit_name "Pole 1")
 			(polyline
-				(pts (xy -6.35 0) (xy -2.54 0))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center -2.54 0)
-				(radius 0.508)
+				(pts (xy 0 3.81) (xy 0 2.54) (xy 2.54 2.54))
 				(stroke
 					(width 0)
 					(type solid)
@@ -240,7 +229,7 @@
 				)
 			)
 			(polyline
-				(pts (xy -2.03 0.25) (xy 3.6 3.6))
+				(pts (xy 0 -3.81) (xy 2.54 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -250,7 +239,7 @@
 				)
 			)
 			(polyline
-				(pts (xy 5.08 4.45) (xy 5.08 5.71))
+				(pts (xy 0 6.35) (xy 0 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -260,7 +249,7 @@
 				)
 			)
 			(polyline
-				(pts (xy 5.08 5.08) (xy 6.35 5.08))
+				(pts (xy 0 -6.35) (xy 0 -3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -270,27 +259,7 @@
 				)
 			)
 			(polyline
-				(pts (xy -2.03 -0.25) (xy 5.08 -5.08))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts (xy 5.08 -5.71) (xy 5.08 -4.45))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts (xy 5.08 -5.08) (xy 6.35 -5.08))
+				(pts (xy 5.08 6.35) (xy 5.08 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -300,16 +269,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at -10.16 0 0)
+				(at 0 10.16 270)
 				(length 3.81)
-				(name "COM"
+				(name "NC"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "9"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -318,7 +287,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 10.16 5.08 180)
+				(at 5.08 10.16 270)
 				(length 3.81)
 				(name "NO"
 					(effects
@@ -336,16 +305,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at 10.16 -5.08 180)
+				(at 0 -10.16 90)
 				(length 3.81)
-				(name "NC"
+				(name "COM"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "1"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -357,18 +326,7 @@
 		(symbol "782-2C-24D_3_1"
 			(unit_name "Pole 2")
 			(polyline
-				(pts (xy -6.35 0) (xy -2.54 0))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center -2.54 0)
-				(radius 0.508)
+				(pts (xy 0 3.81) (xy 0 2.54) (xy 2.54 2.54))
 				(stroke
 					(width 0)
 					(type solid)
@@ -378,7 +336,7 @@
 				)
 			)
 			(polyline
-				(pts (xy -2.03 0.25) (xy 3.6 3.6))
+				(pts (xy 0 -3.81) (xy 2.54 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -388,7 +346,7 @@
 				)
 			)
 			(polyline
-				(pts (xy 5.08 4.45) (xy 5.08 5.71))
+				(pts (xy 0 6.35) (xy 0 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -398,7 +356,7 @@
 				)
 			)
 			(polyline
-				(pts (xy 5.08 5.08) (xy 6.35 5.08))
+				(pts (xy 0 -6.35) (xy 0 -3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -408,27 +366,7 @@
 				)
 			)
 			(polyline
-				(pts (xy -2.03 -0.25) (xy 5.08 -5.08))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts (xy 5.08 -5.71) (xy 5.08 -4.45))
-				(stroke
-					(width 0)
-					(type solid)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts (xy 5.08 -5.08) (xy 6.35 -5.08))
+				(pts (xy 5.08 6.35) (xy 5.08 3.81))
 				(stroke
 					(width 0)
 					(type solid)
@@ -438,16 +376,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at -10.16 0 0)
+				(at 0 10.16 270)
 				(length 3.81)
-				(name "COM"
+				(name "NC"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "12"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -456,7 +394,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 10.16 5.08 180)
+				(at 5.08 10.16 270)
 				(length 3.81)
 				(name "NO"
 					(effects
@@ -474,16 +412,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at 10.16 -5.08 180)
+				(at 0 -10.16 90)
 				(length 3.81)
-				(name "NC"
+				(name "COM"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "4"
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
