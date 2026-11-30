@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `GS20A-CM-ENETIP` is its own symbol in `VFD`, with the RJ45 pinout and the ground terminal. `GS23-41P0` no longer carries a comm-card field.
+- `GS20A-CM-ENETIP` is its own symbol in `VFD`, with the RJ45 pinout, the ground terminal, and a zero-length `CARD` pin on the top edge so the card sits against the drive's `CARD` pin.
 - `Relay DPDT` and `782-2C-24D` poles are vertical changeovers. The blade and the NC stub are the `Relay SPST NC` graphic, and the NO pin sits one grid step to the side with the `Relay SPST NO` gap.
 - `GCX3102` keeps the pushbutton bracket and the open blade in the common unit, with the dashed link and terminals 3 and 4 on the one placeable unit.
 - TJS15-1 is a 15 A Class T fuse and T60030-3SR is its 3-pole Class T fuse block. They are the GS23-41P0 line fuses and are not in this change. The fuse libraries need a Class T 3-pole holder variant for T60030-3SR, with the fuse as the symbol and the holder in the holder fields.

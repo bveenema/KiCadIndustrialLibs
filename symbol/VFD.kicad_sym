@@ -1163,7 +1163,7 @@
 		(symbol "GS20A-CM-ENETIP_1_1"
 			(unit_name "Port")
 			(rectangle
-				(start -17.78 6.35)
+				(start -16.51 5.08)
 				(end 22.86 -6.35)
 				(stroke
 					(width 0)
@@ -1174,15 +1174,33 @@
 				)
 			)
 			(text "RJ45"
-				(at 2.54 2.54 0)
+				(at 2.54 1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
+			(pin unspecified line
+				(at 0 5.08 0)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "CARD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin bidirectional line
-				(at -15.24 10.16 270)
+				(at -15.24 -10.16 90)
 				(length 3.81)
 				(name "TX+"
 					(effects
@@ -1200,7 +1218,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -10.16 10.16 270)
+				(at -10.16 -10.16 90)
 				(length 3.81)
 				(name "TX-"
 					(effects
@@ -1218,7 +1236,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -5.08 10.16 270)
+				(at -5.08 -10.16 90)
 				(length 3.81)
 				(name "RX+"
 					(effects
@@ -1236,7 +1254,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 0 10.16 270)
+				(at 0 -10.16 90)
 				(length 3.81)
 				(name "N/C"
 					(effects
@@ -1254,7 +1272,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 5.08 10.16 270)
+				(at 5.08 -10.16 90)
 				(length 3.81)
 				(name "N/C"
 					(effects
@@ -1272,7 +1290,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 10.16 10.16 270)
+				(at 10.16 -10.16 90)
 				(length 3.81)
 				(name "RX-"
 					(effects
@@ -1290,7 +1308,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 10.16 270)
+				(at 15.24 -10.16 90)
 				(length 3.81)
 				(name "N/C"
 					(effects
@@ -1308,7 +1326,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 20.32 10.16 270)
+				(at 20.32 -10.16 90)
 				(length 3.81)
 				(name "N/C"
 					(effects
@@ -1326,7 +1344,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 0 -10.16 90)
+				(at -20.32 -5.08 0)
 				(length 3.81)
 				(name "PE"
 					(effects
