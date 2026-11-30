@@ -56,12 +56,13 @@ no manufacturer and no part number. A symbol with an `MFG` or `MPN` goes in a
 manufacturer part in a `*-IEC` library.
 
 `extends` only works inside one file, so a manufacturer part cannot extend a
-generic in a `*-IEC` library. A family base belongs in the manufacturer
-library only when two or more orderable parts share one drawing. The base
-has no `MFG` or `MPN`. Each of those parts extends the base and overrides
-properties only. One orderable part is its own symbol: the graphics and the
-pins sit on that symbol, with `MFG` and `MPN` on it. `Indication-AutomationDirect`
-and `Indication-Banner` use a shared base where several parts extend one drawing.
+generic in a `*-IEC` library. In the manufacturer library, draw a family base
+symbol with no `MFG` or `MPN` when two or more orderable parts share that
+drawing. It may copy the generic's graphics. Each of those parts extends the
+base and only overrides properties. A single orderable part stands alone: it
+carries `MFG` and `MPN` and does not extend a one-child base. `extends` still
+requires the named parent to exist in the same file. The shared-drawing
+pattern is in `Indication-AutomationDirect` and `Indication-Banner`.
 
 Name a manufacturer part after the manufacturer's own model designation, the
 way the KiCad official libraries name parts by MPN. Remove spaces, replace

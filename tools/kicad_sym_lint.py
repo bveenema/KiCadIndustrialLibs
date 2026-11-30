@@ -5,8 +5,9 @@ Checks .kicad_sym libraries for the symbol rules used on new IEC parts:
 reference and value centered at 0,0; keywords filled in; descriptions that
 do not mention where a symbol came from; pins on a 200 mil (5.08 mm) grid,
 150 mil (3.81 mm) long, bidirectional, with numbers shown and the inner end
-on the body; winding curls at an approved radius; a named parent has to
-exist in the same library, and one orderable part stands alone; manufacturer parts stay out of
+on the body; winding curls at an approved radius; a symbol that names a
+parent needs that parent in the same library; a single orderable part
+stands alone; manufacturer parts stay out of
 *-IEC libraries; a datasheet link is a document, not a web page; separate
 windings on one baseline sit no more than one grid step apart (two grid
 steps when the symbol has only two winding sections). A winding
@@ -14,13 +15,18 @@ curl is a run of semicircles chained on a straight line. Other arcs are not
 checked.
 
 Existing violations are listed in tools/kicad-sym-lint-baseline.txt and do
-not fail the run. The libraries in LOCKED_LIBS (Transformer-IEC and
-Transformer-Murrelektronik) are never grandfathered and cannot be suppressed.
+not fail the run. Symbols that still need a redraw are listed in
+tools/kicad-sym-lint-ignore.txt, one symbol and one rule per line, each
+citing the issue that tracks the fix. Delete that line when the symbol is
+fixed. The libraries in LOCKED_LIBS (Transformer-IEC and
+Transformer-Murrelektronik) are never grandfathered and cannot be suppressed
+or ignored.
 
     python tools/kicad_sym_lint.py [files...]
     python tools/kicad_sym_lint.py --write-baseline
 
-Exit 1 when any error is not suppressed and not in the baseline.
+Exit 1 when any error is not suppressed, not in the baseline, and not
+covered by a tracked ignore.
 """
 import argparse
 import math
@@ -100,7 +106,7 @@ MESSAGES = {
     "pin-length": "Pin length must be 3.81 mm (150 mil). PLC and panel IO symbols may use 7.62 mm (300 mil).",
     "keywords": "Fill in ki_keywords.",
     "description": "Write a description, and do not say what the symbol was derived from.",
-    "extends-parent": "A symbol that extends another needs that parent in the same library. One orderable part does not need a parent.",
+    "extends-parent": "A symbol that extends another needs that parent in the same library.",
     "pin-number-visible": "Show pin numbers. Do not hide pin_numbers.",
     "pin-end-on-body": "The inner end of this pin does not meet the symbol body.",
     "pin-bidirectional": "Use bidirectional pins rather than passive, input, or output.",
@@ -119,6 +125,10 @@ DERIVED_RE = re.compile(
 SUPPRESS_RE = re.compile(
     r"kicad-sym-lint:\s*suppress\s+([a-z0-9-]+)(?:\s+reason:\s*([^\n\"]+))?",
     re.I,
+)
+# A tracked ignore cites either #123 or the issue's GitHub URL.
+ISSUE_RE = re.compile(
+    r"^(?:#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+)/?$"
 )
 IO_LIB = re.compile(r"^(PLC|Panel)(-|$)", re.I)
 
@@ -260,6 +270,50 @@ def load_baseline(path):
         if len(parts) >= 3:
             keys.add("\t".join(parts[:3]))
     return keys
+
+
+def load_ignores(path):
+    """Tracked per-symbol ignores.
+
+    Each line is rule, library path, symbol name, and the issue that tracks
+    the fix. Returns (entries, problems). An entry is (rule, path, symbol,
+    issue). A line that is not a comment and lacks a real issue is a problem,
+    not an ignore.
+    """
+    entries = []
+    problems = []
+    if not path.is_file():
+        return entries, problems
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        raw = line.strip()
+        if not raw or raw.startswith("#"):
+            continue
+        parts = raw.split("\t")
+        if len(parts) != 4 or not ISSUE_RE.match(parts[3].strip()):
+            problems.append(
+                f"{path.name}:{lineno}: want rule, path, symbol, and an issue URL or #number"
+            )
+            continue
+        entries.append(tuple(part.strip() for part in parts))
+    return entries, problems
+
+
+def finding_ignored(finding, entries):
+    """True when this finding's symbol and rule are on the tracked ignore list.
+
+    A parse error is never ignored. LOCKED_LIBS cannot be ignored.
+    """
+    if finding.rule == "parse" or locked(Path(finding.path)):
+        return False
+    symbol = where_symbol(finding.where)
+    for rule, file, name, _issue in entries:
+        if rule != finding.rule:
+            continue
+        if not file_matches(file, finding.path):
+            continue
+        if name == symbol:
+            return True
+    return False
 
 
 def reason_ok(reason):
@@ -825,9 +879,9 @@ def check_symbol(path, symbol, where_file, findings):
     datasheet = prop_value(symbol, "Datasheet").strip()
     if not datasheet_ok(datasheet):
         findings.append(Finding("datasheet-document", where_file, name))
-    # One orderable part is its own symbol. A parent is required only when
-    # the symbol names one (check_parents confirms it exists). A family base
-    # is for two or more parts, not for a single MPN.
+    # A single orderable part stands alone. extends-parent only checks that
+    # a named parent exists (see check_parents) and that a symbol does not
+    # extend itself. A base is drawn only when two or more parts share it.
     if parent_name and parent_name == name:
         findings.append(Finding("extends-parent", where_file, name + "#self"))
 
@@ -990,10 +1044,12 @@ def main():
     parser.add_argument("--write-baseline", action="store_true")
     parser.add_argument("--config", default=str(HERE / "kicad-sym-lint.yaml"))
     parser.add_argument("--baseline", default=str(HERE / "kicad-sym-lint-baseline.txt"))
+    parser.add_argument("--ignore", default=str(HERE / "kicad-sym-lint-ignore.txt"))
     args = parser.parse_args()
     severity, yaml_suppress = load_config(Path(args.config))
     baseline_path = Path(args.baseline)
     baseline = load_baseline(baseline_path)
+    ignore_entries, ignore_problems = load_ignores(Path(args.ignore))
     if args.files:
         paths = [Path(p) for p in args.files]
     else:
@@ -1035,6 +1091,10 @@ def main():
     errors = 0
     warned = 0
     kept = 0
+    ignored = 0
+    for problem in ignore_problems:
+        print(f"error\tignore\t{problem}\tAn ignore line needs a rule, a library path, a symbol, and an issue.", file=sys.stderr)
+        errors += 1
     for finding in findings:
         level = "error" if finding.rule == "parse" else severity.get(finding.rule, "error")
         if level == "off":
@@ -1051,6 +1111,9 @@ def main():
             continue
         if how:
             continue
+        if finding_ignored(finding, ignore_entries):
+            ignored += 1
+            continue
         if finding.rule != "parse" and finding.key() in baseline and not locked(Path(finding.path)):
             kept += 1
             continue
@@ -1059,6 +1122,8 @@ def main():
             errors += 1
         else:
             warned += 1
+    if ignored:
+        print(f"kicad-sym-lint: {ignored} tracked ignore(s) not blocking")
     if kept:
         print(f"kicad-sym-lint: {kept} baseline violation(s) not blocking")
     if errors:

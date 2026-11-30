@@ -2,7 +2,9 @@
 
     python -m unittest tools/test_kicad_sym_lint.py
 """
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -158,6 +160,22 @@ class GenericLibraryTests(unittest.TestCase):
         self.assertTrue(lint.locked(Path("symbol/Transformer-Murrelektronik.kicad_sym")))
         self.assertTrue(lint.locked(Path("symbol/Transformer-IEC.kicad_sym")))
         self.assertFalse(lint.locked(Path("symbol/Relay-IEC.kicad_sym")))
+
+    def test_lone_manufacturer_part_stands_alone(self):
+        text = symbol_library("EHCC1DIU", self.MFG)
+        self.assertEqual(findings_for(text, "Fuse-Eaton.kicad_sym", "extends-parent"), [])
+
+    def test_missing_parent_fails(self):
+        text = symbol_library("EHCC1DIU", '(extends "MissingBase")')
+        tree = lint.parse(text)
+        found = []
+        lint.check_parents(
+            Path("Fuse-Eaton.kicad_sym"),
+            lint.top_symbols(tree),
+            "Fuse-Eaton.kicad_sym",
+            found,
+        )
+        self.assertEqual([item.where for item in found], ["EHCC1DIU"])
 
 
 class DatasheetTests(unittest.TestCase):
@@ -349,6 +367,98 @@ class TerminalRowTests(unittest.TestCase):
             symbol = [s for s in lint.top_symbols(tree) if s[1] == name][0]
             self.assertIn("PE", lint.prop_value(symbol, "ki_terminal_rows"))
             self.assertEqual(lint.terminal_row_findings(symbol, name), [])
+
+
+ISSUE = "https://github.com/bveenema/KiCadIndustrialLibs/issues/8"
+
+
+class IgnoreTests(unittest.TestCase):
+    def test_symbol_and_rule_match(self):
+        entries = [(
+            "pin-grid",
+            "symbol/Safety-IDEM.kicad_sym",
+            "SafetySwitch_Magnetic_Non-Contact_2NC_1NO",
+            ISSUE,
+        )]
+        hit = lint.Finding(
+            "pin-grid",
+            "symbol/Safety-IDEM.kicad_sym",
+            "SafetySwitch_Magnetic_Non-Contact_2NC_1NO#2",
+        )
+        self.assertTrue(lint.finding_ignored(hit, entries))
+        other_rule = lint.Finding(
+            "pin-length",
+            "symbol/Safety-IDEM.kicad_sym",
+            "SafetySwitch_Magnetic_Non-Contact_2NC_1NO#2",
+        )
+        self.assertFalse(lint.finding_ignored(other_rule, entries))
+        other_symbol = lint.Finding(
+            "pin-grid",
+            "symbol/Safety-IDEM.kicad_sym",
+            "Other Symbol#1",
+        )
+        self.assertFalse(lint.finding_ignored(other_symbol, entries))
+
+    def test_locked_library_is_not_ignored(self):
+        entries = [(
+            "pin-grid",
+            "symbol/Transformer-IEC.kicad_sym",
+            "Transformer 1P",
+            ISSUE,
+        )]
+        hit = lint.Finding(
+            "pin-grid",
+            "symbol/Transformer-IEC.kicad_sym",
+            "Transformer 1P#1",
+        )
+        self.assertFalse(lint.finding_ignored(hit, entries))
+
+    def test_issue_is_required(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "kicad-sym-lint-ignore.txt"
+            path.write_text(
+                "pin-grid\tsymbol/Safety-IDEM.kicad_sym\tWidget\n"
+                "# a comment\n"
+                "pin-grid\tsymbol/Safety-IDEM.kicad_sym\tWidget\tnot-an-issue\n"
+            )
+            entries, problems = lint.load_ignores(path)
+        self.assertEqual(entries, [])
+        self.assertEqual(len(problems), 2)
+
+    def test_checked_in_entries_match_a_current_finding(self):
+        path = lint.HERE / "kicad-sym-lint-ignore.txt"
+        entries, problems = lint.load_ignores(path)
+        self.assertEqual(problems, [])
+        self.assertTrue(entries)
+        findings = []
+        for name in (
+            "Safety-IDEM.kicad_sym",
+            "Safety-Banner.kicad_sym",
+            "Motor-StepperOnline.kicad_sym",
+        ):
+            lint.check_file(lint.ROOT / "symbol" / name, findings)
+        for entry in entries:
+            self.assertTrue(
+                any(lint.finding_ignored(item, [entry]) for item in findings),
+                entry,
+            )
+            self.assertIn("/issues/8", entry[3])
+        covered = {(rule, symbol) for rule, _file, symbol, _issue in entries}
+        for item in findings:
+            key = (item.rule, lint.where_symbol(item.where))
+            if key in covered:
+                self.assertTrue(lint.finding_ignored(item, entries), item.key())
+
+    def test_full_lint_is_clean(self):
+        result = subprocess.run(
+            [sys.executable, str(lint.HERE / "kicad_sym_lint.py")],
+            cwd=lint.ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertNotIn("error\t", result.stderr)
 
 
 if __name__ == "__main__":
