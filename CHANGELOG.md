@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- TJS15-1 is a 15 A Class T fuse and T60030-3SR is its 3-pole Class T fuse block. They are the GS23-41P0 line fuses and are not in this change. The fuse libraries need a Class T 3-pole holder variant for T60030-3SR, with the fuse as the symbol and the holder in the holder fields.
+- Add the washline-loader parts that were not already in the libraries. `VFD` `GS23-41P0` extends the existing `GS20(X)_AC_Drive` (the GS23-41P0 terminals are that symbol) and records optional slot-1 card `GS20A-CM-ENETIP`. New manufacturer symbols: `CWB9-11-30C03`, `MPW40-3-D025`, `PSRS-24-240`, `782-2C-24D`, `GCX3102`, and `ATO-AVB-TB1002S2`. Generics added for the missing shapes: `Relay DPDT` and `AC_Motor_1P-PE`. On `782-2C-24D`, native `MFG` / `MPN` / `Footprint` are the mounted socket `782-2C-SKT`; the plug-in relay is `Relay_MPN` and `Relay_Qty`.
+- A manufacturer symbol with one orderable part stands alone. `extends-parent` no longer requires an `MFG` or `MPN` symbol to name a parent. A family base is still only for two or more parts that share a drawing.
 - `winding-gap` now scales with the number of winding sections in the symbol: at most 5.08 mm between windings when there are three or more sections, at most 10.16 mm when there are two. The two-winding current transformers keep their 10.16 mm spacing on purpose and no longer carry a `ki_winding_gap` exception.
 - Move PE on `Control Transformer 1P` and `MST_208-550_2x115` into the primary terminal row, one grid step after pin 8 and pointing the same way. The dashed shield line runs under the primary and turns up into PE. The width stays 40.64 mm.
 - Add lint rule `terminal-row`. A symbol that declares `ki_terminal_rows` (strips of pin numbers in strip order, separated by `;`) fails when a listed pin is missing, off its row, facing another way, or out of order. Both control transformers declare `1 2 3 4 5 6 7 8 PE; 9 10 11 12`.

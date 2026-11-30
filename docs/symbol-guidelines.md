@@ -56,10 +56,12 @@ no manufacturer and no part number. A symbol with an `MFG` or `MPN` goes in a
 manufacturer part in a `*-IEC` library.
 
 `extends` only works inside one file, so a manufacturer part cannot extend a
-generic in a `*-IEC` library. In the manufacturer library, draw a family base
-symbol with no `MFG` or `MPN`. It may copy the generic's graphics. Each
-orderable part extends that base and only overrides properties. The same
-pattern is in `Indication-AutomationDirect` and `Indication-Banner`.
+generic in a `*-IEC` library. A family base belongs in the manufacturer
+library only when two or more orderable parts share one drawing. The base
+has no `MFG` or `MPN`. Each of those parts extends the base and overrides
+properties only. One orderable part is its own symbol: the graphics and the
+pins sit on that symbol, with `MFG` and `MPN` on it. `Indication-AutomationDirect`
+and `Indication-Banner` use a shared base where several parts extend one drawing.
 
 Name a manufacturer part after the manufacturer's own model designation, the
 way the KiCad official libraries name parts by MPN. Remove spaces, replace
@@ -183,7 +185,7 @@ this check. The lint cannot see a picture.
 
 `tools/kicad_sym_lint.py` checks the mechanical rules: fields at 0,0, pin
 grid, pin length, pin type, visible pin numbers, the inner end on the body,
-keywords, descriptions, manufacturer parts that extend a generic, and the
+keywords, descriptions, a named parent that is missing from the library, and the
 radius of a winding curl, manufacturer parts in a `*-IEC` library
 (`generic-lib-manufacturer`), datasheet links that are not a document
 (`datasheet-document`), windings on one baseline further apart than one grid

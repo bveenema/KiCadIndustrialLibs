@@ -150,6 +150,10 @@ class GenericLibraryTests(unittest.TestCase):
         text = symbol_library("Transformer 1P")
         self.assertEqual(findings_for(text, "Transformer-IEC.kicad_sym", "generic-lib-manufacturer"), [])
 
+    def test_single_orderable_part_does_not_need_a_parent(self):
+        text = symbol_library("CWB9-11-30C03", self.MFG)
+        self.assertEqual(findings_for(text, "Contactor-AutomationDirect.kicad_sym", "extends-parent"), [])
+
     def test_manufacturer_library_is_locked(self):
         self.assertTrue(lint.locked(Path("symbol/Transformer-Murrelektronik.kicad_sym")))
         self.assertTrue(lint.locked(Path("symbol/Transformer-IEC.kicad_sym")))
