@@ -1,7 +1,7 @@
 (kicad_symbol_lib
-	(version 20241209)
+	(version 20251024)
 	(generator "kicad_symbol_editor")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(symbol "Integrated Servo Motor - iSV"
 		(pin_names
 			(offset 1.016)
@@ -9,8 +9,12 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "M"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19,6 +23,8 @@
 		)
 		(property "Value" "Integrated Servo Motor - iSV"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27,38 +33,46 @@
 		)
 		(property "Footprint" ""
 			(at 1.27 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.omc-stepperonline.com/index.php?route=product/product/get_file&file=1530/iSV57T(S)_Full_Manual.pdf.pdf"
+		(property "Datasheet" "https://files.omc-stepperonline.com/iSV57T_S_Full_manual.pdf"
 			(at 1.27 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "StepperOnline iSV57T integrated servo, NEMA 23 brushless motor and drive, 20-50 VDC, pulse and direction inputs, alarm output"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "ki_keywords" "Servo, Motor, Stepper, integrated"
+		(property "ki_keywords" "StepperOnline, iSV, iSV57T, servo, motor, integrated, pulse, direction"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(symbol "Integrated Servo Motor - iSV_0_1"
@@ -133,7 +147,7 @@
 			)
 		)
 		(symbol "Integrated Servo Motor - iSV_1_1"
-			(pin power_in line
+			(pin bidirectional line
 				(at -6.35 13.97 270)
 				(length 6.35)
 				(name "0V"
@@ -187,7 +201,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -1.27 13.97 270)
 				(length 6.35)
 				(name "+V"
@@ -348,7 +362,7 @@
 					(type none)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -17.78 20.32 0)
 				(length 2.54)
 				(name "+V"
@@ -366,7 +380,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -17.78 17.78 0)
 				(length 2.54)
 				(name "0V"
@@ -384,7 +398,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -17.78 15.24 0)
 				(length 2.54)
 				(name "+V"
@@ -402,7 +416,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -17.78 12.7 0)
 				(length 2.54)
 				(name "0V"

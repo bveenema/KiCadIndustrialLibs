@@ -14,7 +14,7 @@ In this repository, both atomic and non-atomic libraries are included. For insta
 
 ## Libraries
 
-Each file in `symbol/` is one KiCad symbol library. The name of the file is the library name. `Transformer-IEC` holds generic IEC transformer, autotransformer, current-transformer, and control-transformer symbols. `Transformer-Murrelektronik` holds Murrelektronik parts, starting with the MST 630 VA control transformer `MST0630-208-550-2x115_86149` (AutomationDirect 86149). `*-IEC` libraries hold generics only; a part with a manufacturer goes in a `<Category>-<Manufacturer>` library.
+Each file in `symbol/` is one KiCad symbol library. The name of the file is the library name. There is no `sym-lib-table` in this repository; a project table should point at these files with `${KIPRJMOD}` paths. `Motor-StepperOnline` holds StepperOnline motors, starting with the integrated servo `Integrated Servo Motor - iSV`. `Transformer-IEC` holds generic IEC transformer, autotransformer, current-transformer, and control-transformer symbols. `Transformer-Murrelektronik` holds Murrelektronik parts, starting with the MST 630 VA control transformer `MST0630-208-550-2x115_86149` (AutomationDirect 86149). `*-IEC` libraries hold generics only; a part with a manufacturer goes in a `<Category>-<Manufacturer>` library.
 
 ## Symbol lint
 
