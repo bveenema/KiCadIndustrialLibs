@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `Fuse-IEC` (`Fuse_1P`, `Fuse_2P`, `Fuse_3P`) and the Class CC holders `EHCC1DIU`, `LFPSC002ID_LFPSC0002ZXID`, `CHCC1DU`, `CHCC2DU`, and `CHCC3DU`, plus the Class T block `T60030-3SR`. The symbol is the fuse. `MFG` and `MPN` are the holder, and the cartridge is `Fuse_Mfr` / `Fuse_MPN`. A multi-pole holder is one multi-unit symbol. `T60030-3SR` carries the Edison `TJS15-1` cartridge as the filled example for the GS23-41P0 line fuses. `sym-lib-table` lists the libraries through `${KICAD_INDUSTRIAL_LIBS}`.
+- A single orderable part stands alone. `extends-parent` checks that a named parent exists. A family base is for two or more parts that share the drawing.
 - `winding-gap` now scales with the number of winding sections in the symbol: at most 5.08 mm between windings when there are three or more sections, at most 10.16 mm when there are two. The two-winding current transformers keep their 10.16 mm spacing on purpose and no longer carry a `ki_winding_gap` exception.
 - Move PE on `Control Transformer 1P` and `MST_208-550_2x115` into the primary terminal row, one grid step after pin 8 and pointing the same way. The dashed shield line runs under the primary and turns up into PE. The width stays 40.64 mm.
 - Add lint rule `terminal-row`. A symbol that declares `ki_terminal_rows` (strips of pin numbers in strip order, separated by `;`) fails when a listed pin is missing, off its row, facing another way, or out of order. Both control transformers declare `1 2 3 4 5 6 7 8 PE; 9 10 11 12`.

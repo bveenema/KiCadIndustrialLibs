@@ -155,6 +155,22 @@ class GenericLibraryTests(unittest.TestCase):
         self.assertTrue(lint.locked(Path("symbol/Transformer-IEC.kicad_sym")))
         self.assertFalse(lint.locked(Path("symbol/Relay-IEC.kicad_sym")))
 
+    def test_lone_manufacturer_part_stands_alone(self):
+        text = symbol_library("EHCC1DIU", self.MFG)
+        self.assertEqual(findings_for(text, "Fuse-Eaton.kicad_sym", "extends-parent"), [])
+
+    def test_missing_parent_fails(self):
+        text = symbol_library("EHCC1DIU", '(extends "MissingBase")')
+        tree = lint.parse(text)
+        found = []
+        lint.check_parents(
+            Path("Fuse-Eaton.kicad_sym"),
+            lint.top_symbols(tree),
+            "Fuse-Eaton.kicad_sym",
+            found,
+        )
+        self.assertEqual([item.where for item in found], ["EHCC1DIU"])
+
 
 class DatasheetTests(unittest.TestCase):
     MURR = r"^https://shop\.murrelektronik\.com/index\.php\?anid=\d+_\d+&cl=details&fnc=outputSpecSheet"
