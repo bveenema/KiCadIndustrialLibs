@@ -1,6 +1,6 @@
 # Tracked ignores. rule, library path, symbol name, issue.
 # One symbol and one rule per line. Delete the line when that symbol is fixed.
-# The issue is required. Transformer-IEC and Transformer-Murrelektronik cannot be ignored.
+# The issue is required. Power-Murrelektronik and the IEC transformer symbols in Power-IEC cannot be ignored.
 pin-grid	symbol/Safety-IDEM.kicad_sym	SafetySwitch_Magnetic_Non-Contact_2NC_1NO	https://github.com/bveenema/KiCadIndustrialLibs/issues/8
 pin-grid	symbol/Safety-IDEM.kicad_sym	SafetySwitch_RFID_Non-Contact_BPF-BMF	https://github.com/bveenema/KiCadIndustrialLibs/issues/8
 pin-grid	symbol/Safety-Banner.kicad_sym	OTB TouchButton NPN	https://github.com/bveenema/KiCadIndustrialLibs/issues/8

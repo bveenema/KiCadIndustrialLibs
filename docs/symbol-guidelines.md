@@ -52,7 +52,7 @@ the drawing came from.
 A `*-IEC` library holds generics only: symbols drawn to the IEC standards with
 no manufacturer and no part number. A symbol with an `MFG` or `MPN` goes in a
 `<Category>-<Manufacturer>` library, for example
-`Transformer-Murrelektronik`. The lint rule `generic-lib-manufacturer` fails a
+`Power-Murrelektronik`. The lint rule `generic-lib-manufacturer` fails a
 manufacturer part in a `*-IEC` library.
 
 `extends` only works inside one file, so a manufacturer part cannot extend a
@@ -230,14 +230,16 @@ written reason:
 ```
 
 The reason is required. The radius has to be the one you drew, within 0.02
-mm. This is an approval of that size on that symbol, including in
-`Transformer-IEC`. A `kicad-sym-lint: suppress` comment does not approve a
-curl, and that library still cannot suppress the rule.
+mm. This is an approval of that size on that symbol, including on the
+transformer symbols in `Power-IEC`. A `kicad-sym-lint: suppress` comment does not approve a
+curl, and those symbols still cannot suppress the rule.
 
 Existing violations of the other rules are listed in
-`tools/kicad-sym-lint-baseline.txt`. `symbol/Transformer-IEC.kicad_sym` and
-`symbol/Transformer-Murrelektronik.kicad_sym` are not in that file and cannot
-be suppressed. The earlier arc check flagged
+`tools/kicad-sym-lint-baseline.txt`. The IEC transformer symbols in
+`symbol/Power-IEC.kicad_sym` and every symbol in
+`symbol/Power-Murrelektronik.kicad_sym` are not in that file and cannot
+be suppressed. The older power-distribution drawings in `Power-IEC` stay on
+the baseline. The earlier arc check flagged
 every non-0.635 arc, including arcs that are not windings. Those baseline
 lines are gone, because the winding-curl definition does not flag them.
 
@@ -254,6 +256,9 @@ These are not lint rules, because they cannot be checked reliably:
   millimetres, so one allowed set does not describe both.
 
 ## What went wrong on Transformer-IEC
+
+Those symbols now live in `Power-IEC`. The notes below are about the first
+drawings, when the library file was `Transformer-IEC`.
 
 The first drawings had no scale reference and the curls were not compared to
 the source SVG.
@@ -279,7 +284,7 @@ The first Murrelektronik 86149 symbol was put in `Transformer-IEC` as a child
 of the generic. Review found four problems, and each one is now a rule:
 
 - A manufacturer part sat in an IEC generic library. It moved to
-  `Transformer-Murrelektronik` and the `generic-lib-manufacturer` lint rule
+  `Transformer-Murrelektronik` (now `Power-Murrelektronik`) and the `generic-lib-manufacturer` lint rule
   fails the next one.
 - `Datasheet` was the Murrelektronik shop page, not the PDF. It now links
   Murrelektronik's Product-PDF, which has the terminal diagram, and the

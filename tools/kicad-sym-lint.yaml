@@ -1,7 +1,8 @@
 # Severity for tools/kicad_sym_lint.py. error blocks pre-commit and CI.
 # warn prints and does not fail. off skips the rule.
-# symbol/Transformer-IEC.kicad_sym and symbol/Transformer-Murrelektronik.kicad_sym are never
-# grandfathered and cannot be suppressed.
+# symbol/Power-Murrelektronik.kicad_sym is never grandfathered and cannot be
+# suppressed. The IEC transformer symbols in symbol/Power-IEC.kicad_sym are
+# locked the same way (LOCKED_SYMBOLS in kicad_sym_lint.py).
 severity:
   # parse is always an error. The linter ignores off, warn, baseline, and suppress for it.
   parse: error
@@ -21,7 +22,7 @@ severity:
   terminal-row: error
 
 # Per-file or per-symbol suppressions. reason is required.
-# Do not add Transformer-IEC or Transformer-Murrelektronik here. Those libraries have no exceptions.
+# Do not add Power-Murrelektronik, or an IEC transformer symbol in Power-IEC, here. Those have no exceptions.
 suppress: []
 
 # Datasheet links that return the document without a .pdf path. pattern is a

@@ -18,9 +18,9 @@ Existing violations are listed in tools/kicad-sym-lint-baseline.txt and do
 not fail the run. Symbols that still need a redraw are listed in
 tools/kicad-sym-lint-ignore.txt, one symbol and one rule per line, each
 citing the issue that tracks the fix. Delete that line when the symbol is
-fixed. The libraries in LOCKED_LIBS (Transformer-IEC and
-Transformer-Murrelektronik) are never grandfathered and cannot be suppressed
-or ignored.
+fixed. The libraries in LOCKED_LIBS (Power-Murrelektronik) and the
+transformer symbols in LOCKED_SYMBOLS (the IEC transformer drawings in
+Power-IEC) are never grandfathered and cannot be suppressed or ignored.
 
     python tools/kicad_sym_lint.py [files...]
     python tools/kicad_sym_lint.py --write-baseline
@@ -65,9 +65,24 @@ WINDING_CURL_RE = re.compile(
 EPS = 0.02
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-NEW_LIB = "Transformer-IEC.kicad_sym"
-# Libraries added with the house rules. No baseline, no suppressions.
-LOCKED_LIBS = (NEW_LIB, "Transformer-Murrelektronik.kicad_sym")
+# Whole libraries kept on the house rules. No baseline, no suppressions.
+# The IEC transformer drawings moved into Power-IEC, which also holds the
+# older Power-Line symbols, so those drawings are locked by name below.
+LOCKED_LIBS = ("Power-Murrelektronik.kicad_sym",)
+LOCKED_SYMBOLS = {
+    "Power-IEC.kicad_sym": frozenset((
+        "AutoTransformer 1P",
+        "AutoTransformer 1P Voltage Regulation",
+        "AutoTransformer 3P",
+        "Control Transformer 1P",
+        "Current Transformer",
+        "Current Transformer 1 Core 2 Windings",
+        "Current Transformer 2 Cores 2 Windings",
+        "Transformer 1P",
+        "Transformer 3P",
+        "Transformer 3P Bank",
+    )),
+}
 # Generic libraries. Every symbol in one is a generic drawn to the IEC
 # standards, so it carries no manufacturer or part number.
 GENERIC_LIB_RE = re.compile(r"-IEC$", re.I)
@@ -303,7 +318,7 @@ def finding_ignored(finding, entries):
 
     A parse error is never ignored. LOCKED_LIBS cannot be ignored.
     """
-    if finding.rule == "parse" or locked(Path(finding.path)):
+    if finding.rule == "parse" or locked(Path(finding.path), where_symbol(finding.where)):
         return False
     symbol = where_symbol(finding.where)
     for rule, file, name, _issue in entries:
@@ -377,8 +392,16 @@ def rel(path):
         return str(path)
 
 
-def locked(path):
-    return any(str(path).replace("\\", "/").endswith(name) for name in LOCKED_LIBS)
+def locked(path, symbol=None):
+    text = str(path).replace("\\", "/")
+    if any(text.endswith(name) for name in LOCKED_LIBS):
+        return True
+    if not symbol:
+        return False
+    for name, symbols in LOCKED_SYMBOLS.items():
+        if text.endswith(name) and symbol in symbols:
+            return True
+    return False
 
 
 def pin_inner(x, y, length, angle):
@@ -890,8 +913,8 @@ def check_symbol(path, symbol, where_file, findings):
 
     prims = body_primitives(symbol)
     allow_io = PIN_IO if IO_LIB.match(lib_name) else None
-    # The new transformer library is standard symbols: 150 mil only.
-    if locked(path):
+    # Locked transformer drawings are standard symbols: 150 mil only.
+    if locked(path, name):
         allow_io = None
     for pin in pins_of(symbol):
         at = kid(pin, "at")
@@ -1003,7 +1026,7 @@ def suppressed(finding, file_text, spans, yaml_suppress):
     # cannot hide it.
     if finding.rule == "parse":
         return None
-    if locked(Path(finding.path)):
+    if locked(Path(finding.path), where_symbol(finding.where)):
         return None
     for item in yaml_suppress:
         if item.get("rule") != finding.rule:
@@ -1073,14 +1096,14 @@ def main():
     if args.write_baseline:
         lines = [
             "# Existing violations. rule, path, where. Delete a line when you fix that one.",
-            "# The LOCKED_LIBS transformer libraries are not listed and are not grandfathered.",
+            "# Power-Murrelektronik and the locked transformer symbols in Power-IEC are not listed and are not grandfathered.",
         ]
         for finding in findings:
             if finding.rule == "parse":
                 continue
             if severity.get(finding.rule, "error") == "off":
                 continue
-            if locked(Path(finding.path)):
+            if locked(Path(finding.path), where_symbol(finding.where)):
                 continue
             lines.append(finding.key())
         baseline_path.write_text("\n".join(lines) + "\n")
@@ -1114,7 +1137,7 @@ def main():
         if finding_ignored(finding, ignore_entries):
             ignored += 1
             continue
-        if finding.rule != "parse" and finding.key() in baseline and not locked(Path(finding.path)):
+        if finding.rule != "parse" and finding.key() in baseline and not locked(Path(finding.path), where_symbol(finding.where)):
             kept += 1
             continue
         print(f"{level}\t{finding.format()}", file=sys.stderr)
