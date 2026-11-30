@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `GCX3102` keeps the pushbutton bracket and the open blade in the common unit, with the dashed link and terminals 3 and 4 on the one placeable unit.
 - TJS15-1 is a 15 A Class T fuse and T60030-3SR is its 3-pole Class T fuse block. They are the GS23-41P0 line fuses and are not in this change. The fuse libraries need a Class T 3-pole holder variant for T60030-3SR, with the fuse as the symbol and the holder in the holder fields.
 - Add the washline-loader parts that were not already in the libraries. `VFD` `GS23-41P0` extends the existing `GS20(X)_AC_Drive` (the GS23-41P0 terminals are that symbol) and records optional slot-1 card `GS20A-CM-ENETIP`. New manufacturer symbols: `CWB9-11-30C03`, `MPW40-3-D025`, `PSRS-24-240`, `782-2C-24D`, `GCX3102`, and `ATO-AVB-TB1002S2`. Generics added for the missing shapes: `Relay DPDT` and `AC_Motor_1P-PE`. On `782-2C-24D`, native `MFG` / `MPN` / `Footprint` are the mounted socket `782-2C-SKT`; the plug-in relay is `Relay_MPN` and `Relay_Qty`.
 - A manufacturer symbol with one orderable part stands alone. `extends-parent` no longer requires an `MFG` or `MPN` symbol to name a parent. A family base is still only for two or more parts that share a drawing.
