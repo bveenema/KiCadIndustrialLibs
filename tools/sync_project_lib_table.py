@@ -27,8 +27,9 @@ blank description becomes ``KiCadIndustrialLibs``.
 
 Rows are sorted by name with the same key as washline's
 ``tools/fix_lib_tables.py``: casefold, then the original spelling, then the
-original position. Files are written with LF line endings. The ``(version N)``
-line is left as it is.
+original position. A rewrite uses LF line endings. ``--check`` compares
+lines, so a Windows checkout of the same lines with CRLF is not out of date.
+The ``(version N)`` line is left as it is.
 
 ``--dry-run`` prints the summary and does not write. ``--check`` prints a
 diff and exits nonzero when a table would change, for a consumer pre-commit
@@ -100,7 +101,11 @@ class SyncResult(object):
 
     @property
     def changed(self):
-        return self.text != self.original
+        # Compare lines, not raw bytes. splitlines() treats LF and CRLF as
+        # the same break, which is also what the diff prints. A Windows
+        # checkout with core.autocrlf stores CRLF; failing --check on that
+        # alone would report a stale table and then print an empty diff.
+        return self.text.splitlines() != self.original.splitlines()
 
 
 def kil_root():

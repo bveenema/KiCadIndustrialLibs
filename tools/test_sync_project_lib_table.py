@@ -156,6 +156,35 @@ class LayoutTest(unittest.TestCase):
         second = sync.sync_text(first.text, self.project, self.symbol)
         self.assertEqual(second.text, first.text)
 
+    def test_check_ignores_crlf_on_a_current_table(self):
+        current = sync.sync_text(self.stale_text(), self.project, self.symbol).text
+        table = self.write_table(current.replace("\n", "\r\n"))
+        before = table.read_bytes()
+        self.assertIn(b"\r\n", before)
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = sync.run([table], self.symbol, check=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(table.read_bytes(), before)
+        self.assertIn("up to date", stdout.getvalue())
+        self.assertNotIn("---", stdout.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            wrote = sync.run([table], self.symbol)
+        self.assertEqual(wrote, 0)
+        self.assertEqual(table.read_bytes(), before)
+
+    def test_check_crlf_stale_table_prints_a_diff(self):
+        table = self.write_table(self.stale_text().replace("\n", "\r\n"))
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = sync.run([table], self.symbol, check=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(table.read_bytes().count(b"\r\n") > 0, True)
+        text = stdout.getvalue()
+        self.assertIn("---", text)
+        self.assertIn("+", text)
+        self.assertIn("Power-IEC", text)
+
     def test_version_header_is_kept(self):
         text = self.stale_text().replace("(version 7)", "(version 8)", 1)
         result = sync.sync_text(text, self.project, self.symbol)
