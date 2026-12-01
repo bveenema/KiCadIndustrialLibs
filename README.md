@@ -18,6 +18,52 @@ Each file in `symbol/` is one KiCad symbol library. The name of the file is the 
 
 `Passive-IEC` holds a generic IEC potentiometer (`Potentiometer`). `Passive-AutomationDirect` holds AutomationDirect panel potentiometers, starting with `ECX2300-10K`, which extends `Potentiometer`. Fuse holders and blocks live in the manufacturer library for the brand on the part: `Power-AutomationDirect` for the Edison EHCC holders (with the WEG manual motor protectors), `Power-Littelfuse` for LFPSC, and `Power-Eaton` for the Eaton Bussmann CHCC holders and the Bussmann Class T block. `sym-lib-table` lists every library in `symbol/`, alphabetically, with `${KICAD_INDUSTRIAL_LIBS}` paths. Set `KICAD_INDUSTRIAL_LIBS` to the repository root and add that table in KiCad (Preferences, Manage Symbol Libraries, and the project `sym-lib-table`).
 
+## Using KIL as a submodule
+
+A project can keep this repo as a submodule and list each file in its own `sym-lib-table`. That table is not updated when a library is added, renamed, or deleted. `tools/sync_project_lib_table.py` rewrites it. Run the script by hand after updating the submodule. It is not a git hook.
+
+With no arguments the script asks git for the superproject that contains this checkout (`git rev-parse --show-superproject-working-tree`, from the script's own directory) and updates every `sym-lib-table` under that root except tables inside the submodule. The working directory does not matter. From the consumer repo:
+
+```
+python schematic/lib/KiCadIndustrialLibs/tools/sync_project_lib_table.py
+```
+
+Pass one or more KiCad project directories, or the `sym-lib-table` files themselves, to update only those. A directory that already contains `sym-lib-table` is one project. A directory that does not is searched underneath.
+
+```
+python schematic/lib/KiCadIndustrialLibs/tools/sync_project_lib_table.py schematic/loader
+```
+
+```
+python schematic/lib/KiCadIndustrialLibs/tools/sync_project_lib_table.py schematic/loader/sym-lib-table
+```
+
+Each KIL row is written as `${KIPRJMOD}/<relative>/symbol/<Name>.kicad_sym` with forward slashes, never an absolute path. A row is a KIL row when its URI points into this checkout's `symbol/` directory or its name is a library there. Missing libraries are added. A KIL row whose file is gone is removed. A wrong path is rewritten. Project-local libraries and other submodules stay as they are, including options and description. A KIL row keeps a filled-in options and description. A blank description becomes `KiCadIndustrialLibs`, which is what washline's `tools/fix_lib_tables.py` writes. Rows are sorted by library name with that script's case-insensitive key, so the two tools do not rearrange each other. The file is written with LF line endings. The `(version N)` header is left as it is.
+
+The command prints what it added, removed, and path-fixed. `--dry-run` prints that summary and does not write. `--check` prints a diff and exits nonzero when a table is out of date, for a pre-commit hook or CI in the consumer repo. `--backup` writes `sym-lib-table.bak` before replacing a table. Git already tracks the table, so a backup is off unless you ask.
+
+Schematic sheets are not edited. The script reads each `*.kicad_sch` next to the table and warns when a `lib_id` names a library the updated table does not list, and that library was in the old table or in the rename map from PR #16. The warning includes the replacement: `Power-Line`, `Fuse-IEC`, and `Transformer-IEC` move to `Power-IEC`, the other `Fuse-*` and `Transformer-*` libraries move to `Power-<brand>`, `Fuse` becomes `Fuse_1P`, and `Transformer_1P_1S` becomes `Transformer 1P`.
+
+Add the submodule over SSH:
+
+```
+git submodule add git@github.com:bveenema/KiCadIndustrialLibs.git schematic/lib/KiCadIndustrialLibs
+```
+
+Check without writing:
+
+```
+python schematic/lib/KiCadIndustrialLibs/tools/sync_project_lib_table.py --check
+```
+
+Preview one project:
+
+```
+python schematic/lib/KiCadIndustrialLibs/tools/sync_project_lib_table.py --dry-run schematic/loader
+```
+
+PowerShell accepts these forward-slash paths. A project path or a URI typed with backslashes is accepted and written with forward slashes.
+
 ## Fuse fields
 
 The symbol drawn is the fuse: the rectangle and center line, reference prefix `F`. A multi-pole holder is one symbol with one unit per pole (`Pole 1`, `Pole 2`, `Pole 3`). KiCad counts a multi-unit symbol once, so the native `MFG` and `MPN` are the holder, one per symbol. `Footprint` is the holder footprint. It stays empty until a footprint for that holder exists. The cartridges are a later BOM-script line, from these fields:
