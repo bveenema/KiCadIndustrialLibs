@@ -142,37 +142,43 @@ class GenericLibraryTests(unittest.TestCase):
 
     def test_manufacturer_part_in_iec_library_fails(self):
         text = symbol_library("86149", self.MFG)
-        self.assertEqual(len(findings_for(text, "Transformer-IEC.kicad_sym", "generic-lib-manufacturer")), 1)
+        self.assertEqual(len(findings_for(text, "Power-IEC.kicad_sym", "generic-lib-manufacturer")), 1)
 
     def test_manufacturer_part_in_manufacturer_library_passes(self):
         text = symbol_library("86149", self.MFG)
-        self.assertEqual(findings_for(text, "Transformer-Murrelektronik.kicad_sym", "generic-lib-manufacturer"), [])
+        self.assertEqual(findings_for(text, "Power-Murrelektronik.kicad_sym", "generic-lib-manufacturer"), [])
 
     def test_generic_in_iec_library_passes(self):
         text = symbol_library("Transformer 1P")
-        self.assertEqual(findings_for(text, "Transformer-IEC.kicad_sym", "generic-lib-manufacturer"), [])
+        self.assertEqual(findings_for(text, "Power-IEC.kicad_sym", "generic-lib-manufacturer"), [])
 
     def test_single_orderable_part_does_not_need_a_parent(self):
         text = symbol_library("CWB9-11-30C03", self.MFG)
         self.assertEqual(findings_for(text, "Contactor-AutomationDirect.kicad_sym", "extends-parent"), [])
 
     def test_manufacturer_library_is_locked(self):
-        self.assertTrue(lint.locked(Path("symbol/Transformer-Murrelektronik.kicad_sym")))
-        self.assertTrue(lint.locked(Path("symbol/Transformer-IEC.kicad_sym")))
+        self.assertTrue(lint.locked(Path("symbol/Power-Murrelektronik.kicad_sym")))
+        # Power-IEC also holds the older Power-Line drawings, so the file is
+        # not locked as a whole. The IEC transformer drawings are.
+        self.assertFalse(lint.locked(Path("symbol/Power-IEC.kicad_sym")))
+        self.assertTrue(lint.locked(Path("symbol/Power-IEC.kicad_sym"), "Transformer 1P"))
+        self.assertTrue(lint.locked(Path("symbol/Power-IEC.kicad_sym"), "Control Transformer 1P"))
+        self.assertFalse(lint.locked(Path("symbol/Power-IEC.kicad_sym"), "CircuitBreaker_1P"))
+        self.assertFalse(lint.locked(Path("symbol/Power-IEC.kicad_sym"), "Fuse_1P"))
         self.assertFalse(lint.locked(Path("symbol/Relay-IEC.kicad_sym")))
 
     def test_lone_manufacturer_part_stands_alone(self):
         text = symbol_library("EHCC1DIU", self.MFG)
-        self.assertEqual(findings_for(text, "Fuse-Eaton.kicad_sym", "extends-parent"), [])
+        self.assertEqual(findings_for(text, "Power-Eaton.kicad_sym", "extends-parent"), [])
 
     def test_missing_parent_fails(self):
         text = symbol_library("EHCC1DIU", '(extends "MissingBase")')
         tree = lint.parse(text)
         found = []
         lint.check_parents(
-            Path("Fuse-Eaton.kicad_sym"),
+            Path("Power-Eaton.kicad_sym"),
             lint.top_symbols(tree),
-            "Fuse-Eaton.kicad_sym",
+            "Power-Eaton.kicad_sym",
             found,
         )
         self.assertEqual([item.where for item in found], ["EHCC1DIU"])
@@ -247,12 +253,12 @@ class WindingGapTests(unittest.TestCase):
         self.assertIn("10.16", found[0].where)
 
     def test_real_current_transformers_need_no_exception(self):
-        tree = lint.parse((lint.ROOT / "symbol" / "Transformer-IEC.kicad_sym").read_text())
+        tree = lint.parse((lint.ROOT / "symbol" / "Power-IEC.kicad_sym").read_text())
         for symbol in lint.top_symbols(tree):
             if symbol[1].startswith("Current Transformer"):
                 self.assertEqual(lint.prop_value(symbol, "ki_winding_gap"), "", symbol[1])
                 found = []
-                lint.check_symbol(Path("symbol/Transformer-IEC.kicad_sym"), symbol, "x", found)
+                lint.check_symbol(Path("symbol/Power-IEC.kicad_sym"), symbol, "x", found)
                 self.assertEqual([f for f in found if f.rule == "winding-gap"], [], symbol[1])
 
     def test_windings_on_different_lines_pass(self):
@@ -290,15 +296,15 @@ class ControlTransformerTests(unittest.TestCase):
     def test_secondary_reads_9_10_11_12(self):
         # Murrelektronik crosses the inner leads, so 10 sits between 9 and 11.
         for lib, name in (
-            ("Transformer-Murrelektronik.kicad_sym", "MST_208-550_2x115"),
-            ("Transformer-IEC.kicad_sym", "Control Transformer 1P"),
+            ("Power-Murrelektronik.kicad_sym", "MST_208-550_2x115"),
+            ("Power-IEC.kicad_sym", "Control Transformer 1P"),
         ):
             pins = self.pins(lib, name)
             xs = [pins[n][0] for n in ("9", "10", "11", "12")]
             self.assertEqual(xs, sorted(xs), name)
 
     def test_no_manufacturer_part_in_transformer_iec(self):
-        text = (lint.ROOT / "symbol" / "Transformer-IEC.kicad_sym").read_text()
+        text = (lint.ROOT / "symbol" / "Power-IEC.kicad_sym").read_text()
         self.assertNotIn('(property "MFG"', text)
         self.assertNotIn('(property "MPN"', text)
 
@@ -360,8 +366,8 @@ class TerminalRowTests(unittest.TestCase):
 
     def test_real_transformers_declare_rows(self):
         for lib, name in (
-            ("Transformer-Murrelektronik.kicad_sym", "MST_208-550_2x115"),
-            ("Transformer-IEC.kicad_sym", "Control Transformer 1P"),
+            ("Power-Murrelektronik.kicad_sym", "MST_208-550_2x115"),
+            ("Power-IEC.kicad_sym", "Control Transformer 1P"),
         ):
             tree = lint.parse((lint.ROOT / "symbol" / lib).read_text())
             symbol = [s for s in lint.top_symbols(tree) if s[1] == name][0]
@@ -402,16 +408,27 @@ class IgnoreTests(unittest.TestCase):
     def test_locked_library_is_not_ignored(self):
         entries = [(
             "pin-grid",
-            "symbol/Transformer-IEC.kicad_sym",
+            "symbol/Power-IEC.kicad_sym",
             "Transformer 1P",
             ISSUE,
         )]
         hit = lint.Finding(
             "pin-grid",
-            "symbol/Transformer-IEC.kicad_sym",
+            "symbol/Power-IEC.kicad_sym",
             "Transformer 1P#1",
         )
         self.assertFalse(lint.finding_ignored(hit, entries))
+        legacy = lint.Finding(
+            "pin-grid",
+            "symbol/Power-IEC.kicad_sym",
+            "CircuitBreaker_1P#1",
+        )
+        self.assertTrue(lint.finding_ignored(legacy, [(
+            "pin-grid",
+            "symbol/Power-IEC.kicad_sym",
+            "CircuitBreaker_1P",
+            ISSUE,
+        )]))
 
     def test_issue_is_required(self):
         with tempfile.TemporaryDirectory() as folder:
