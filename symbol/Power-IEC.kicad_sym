@@ -14315,8 +14315,73 @@
 			)
 		)
 		(symbol "Source_1P_1_1"
+			(rectangle
+				(start 6.35 -7.62)
+				(end 10.16 7.62)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 6.985 2.54)
+				(mid 7.62 3.175)
+				(end 8.255 2.54)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 8.255 2.54)
+				(mid 8.89 1.905)
+				(end 9.525 2.54)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts (xy 7.112 -1.905) (xy 9.398 -1.905))
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts (xy 7.62 -2.794) (xy 8.89 -2.794))
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts (xy 8.001 -3.683) (xy 8.509 -3.683))
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(pin power_out line
-				(at 3.81 0 180)
+				(at 3.81 0 0)
 				(length 2.54)
 				(name "E"
 					(effects
@@ -14334,7 +14399,7 @@
 				)
 			)
 			(pin power_out line
-				(at 12.7 5.08 0)
+				(at 12.7 5.08 180)
 				(length 2.54)
 				(name "L"
 					(effects
@@ -14352,7 +14417,7 @@
 				)
 			)
 			(pin power_out line
-				(at 12.7 -5.08 0)
+				(at 12.7 -5.08 180)
 				(length 2.54)
 				(name "N"
 					(effects
@@ -14370,8 +14435,7 @@
 				)
 			)
 		)
-		
-				(property "ki_suppress_0" "kicad-sym-lint: suppress pin-grid reason: The washline loader already wires these pins on the 1.27 mm grid, and moving them would detach those wires."
+		(property "ki_suppress_0" "kicad-sym-lint: suppress pin-grid reason: The washline loader already wires these pins on the 1.27 mm grid, and moving them would detach those wires."
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -14382,11 +14446,6 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "ki_suppress_2" "kicad-sym-lint: suppress pin-length reason: The placed washline symbol uses this pin length, and changing it would move the connection point."
-			(at 0 0 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "ki_suppress_3" "kicad-sym-lint: suppress pin-end-on-body reason: The body meets the pin as drawn on the washline sheet. Extending it would change that drawing."
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
