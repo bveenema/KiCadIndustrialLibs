@@ -48,6 +48,7 @@
 	(lib (name "Safety") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Safety-AutomationDirect") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety-AutomationDirect.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Safety-Banner") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety-Banner.kicad_sym") (options "") (descr "Industrial control panel symbols"))
+	(lib (name "Safety-Datasensing") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety-Datasensing.kicad_sym") (options "") (descr "Datasensing SH4 safety light curtains"))
 	(lib (name "Safety-IDEM") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety-IDEM.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Safety-Reer") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Safety-Reer.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Sensor-AllenBradley") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Sensor-AllenBradley.kicad_sym") (options "") (descr "Industrial control panel symbols"))
@@ -57,4 +58,5 @@
 	(lib (name "Switch-IEC") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Switch-IEC.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "Switch-StackLight") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Switch-StackLight.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "VFD") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/VFD.kicad_sym") (options "") (descr "Industrial control panel symbols"))
+	(lib (name "VFD-Lenze") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/VFD-Lenze.kicad_sym") (options "") (descr "Lenze SMVector AC drives"))
 )
