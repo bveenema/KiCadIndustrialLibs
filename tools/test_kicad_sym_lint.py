@@ -516,6 +516,13 @@ class PowerSymbolTests(unittest.TestCase):
     def found(self, text, filename="symbol/Power-Symbols.kicad_sym"):
         return findings_for(text, filename, "power-symbol")
 
+    def test_safe_port_description(self):
+        text = power_port_library("L1_Safe").replace(
+            'Power symbol creates a global label with name \\"L1_Safe\\"',
+            "L1 after a safety device (safety contactor, STO output)",
+        )
+        self.assertEqual(self.found(text), [])
+
     def test_good_port_passes_device_rules(self):
         text = power_port_library("+24V")
         for rule in (

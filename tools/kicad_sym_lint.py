@@ -876,6 +876,13 @@ def terminal_row_findings(symbol, name):
 
 
 POWER_PORT_DESCRIPTION = 'Power symbol creates a global label with name "{0}"'
+SAFE_PORT_DESCRIPTION = "{0} after a safety device (safety contactor, STO output)"
+
+
+def expected_power_port_description(name):
+    if name.endswith("_Safe"):
+        return SAFE_PORT_DESCRIPTION.format(name[: -len("_Safe")])
+    return POWER_PORT_DESCRIPTION.format(name)
 
 
 def prop_hidden(prop):
@@ -989,7 +996,7 @@ def check_power_symbol(symbol, where_file, findings, mode):
         hit("Reference")
     if prop_value(symbol, "Value") != name:
         hit("Value")
-    expected = POWER_PORT_DESCRIPTION.format(name)
+    expected = expected_power_port_description(name)
     if prop_value(symbol, "Description") != expected:
         hit("Description")
     if pin is not None and atom(pin, 1, "") != "power_in":

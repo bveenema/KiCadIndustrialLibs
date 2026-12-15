@@ -14,7 +14,16 @@ not a `*-IEC` device library.
   `~`, pin number `1`, pin numbers and names hidden (KLC S7.1, KiCad 8+).
 - Reference `#PWR`, hidden. Value is the net name, visible, with
   `do_not_autoplace` set so KiCad keeps the library placement. Description is
-  exactly `Power symbol creates a global label with name "<net>"`.
+  exactly `Power symbol creates a global label with name "<net>"`, except on
+  `_Safe` ports (below).
+- `_Safe` suffix marks a rail after a safety device (safety contactor, STO, or
+  similar). Copy the base port's pin and graphics rules; only the symbol name,
+  Value, Description, and keywords change. Value stays the full net name (for
+  example `L1_Safe`, not `L1`). Description is `<base> after a safety device
+  (safety contactor, STO output)` where `<base>` is the name without `_Safe`.
+  Add `safe` to `ki_keywords`. There is no `PE_Safe`, `N_Safe`, `+10V_Safe`, or
+  `0V_Safe`, and no mirrored variants. Place a `PWR_FLAG` on each safe feed at
+  the safety output, same as any other incoming `power_in` net.
 - Ports are text only: no bar, sine, ground, or earth body. Electricians
   read a ground-style mark on `0V` as earth. Value sits at `(0, 1.27)` with
   left justify, just above the pin on a horizontal rail. Do not keep a
@@ -25,7 +34,9 @@ not a `*-IEC` device library.
   symbol. Do not scatter flags to clear ERC.
 
 ERC: `power_in` needs a driver. Real sources use `power_out` on the device.
-Incoming L1/L2/L3, AC/L, and AC/N take one flag at the entry.
+Incoming L1/L2/L3, AC/L, AC/N, and their `_Safe` counterparts take one flag at
+the entry (upstream of the safety device for the unsuffixed nets, at the safety
+output for `_Safe` nets).
 
 ## House measurements
 
