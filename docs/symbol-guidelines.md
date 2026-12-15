@@ -4,6 +4,29 @@ Rules for drawing a new KiCad symbol in this repository. They apply to every
 library, not only transformers. Read this before drawing, and check the
 pictures before pushing.
 
+## Power symbols (`Power-Symbols`)
+
+Panel power nets are KiCad power symbols, not global labels. They live in
+`symbol/Power-Symbols.kicad_sym` (nickname `Power-Symbols`). That file is
+not a `*-IEC` device library.
+
+- `(power global)`, one visible `power_in` pin of length 0 at 0,0, pin name
+  `~`, pin number `1`, pin numbers and names hidden (KLC S7.1, KiCad 8+).
+- Reference `#PWR`, hidden. Value is the net name, visible, with
+  `do_not_autoplace` set so KiCad keeps the library placement. Description is
+  exactly `Power symbol creates a global label with name "<net>"`.
+- Ports are text only: no bar, sine, ground, or earth body. Electricians
+  read a ground-style mark on `0V` as earth. Value sits at `(0, 1.27)` with
+  left justify, just above the pin on a horizontal rail. Do not keep a
+  `_0_1` unit (stock `power:AC` hid its circle there).
+- `PWR_FLAG` is not a global power net. It keeps its flag graphic. It is one
+  visible `power_out` pin, reference `#FLG`, excluded from BOM and board.
+  Place one at the panel entry of a feed that has no `power_out` on a device
+  symbol. Do not scatter flags to clear ERC.
+
+ERC: `power_in` needs a driver. Real sources use `power_out` on the device.
+Incoming L1/L2/L3, AC/L, and AC/N take one flag at the entry.
+
 ## House measurements
 
 Taken from the existing `*-IEC` libraries (Actuators-IEC coils, Relay-IEC
@@ -191,8 +214,11 @@ radius of a winding curl, manufacturer parts in a `*-IEC` library
 (`generic-lib-manufacturer`), datasheet links that are not a document
 (`datasheet-document`), windings on one baseline further apart than one grid
 step (two grid steps when the symbol has only two winding sections)
-(`winding-gap`), and pins that break a symbol's `ki_terminal_rows`
-(`terminal-row`). Severity is in `tools/kicad-sym-lint.yaml`.
+(`winding-gap`), pins that break a symbol's `ki_terminal_rows`
+(`terminal-row`), and KLC S7.1 shape on global power symbols (`power-symbol`,
+including no body graphics on ports).
+Severity is in `tools/kicad-sym-lint.yaml`. Global power symbols skip the
+device pin rules (bidirectional, 3.81 mm, visible pin numbers, Value at 0,0).
 
 A winding curl is a run of 2 or more semicircular arcs of equal radius whose
 endpoints meet and lie on one straight line.

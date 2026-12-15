@@ -16,4 +16,5 @@ Before drawing or changing a symbol, read [docs/symbol-guidelines.md](docs/symbo
 - Keep separate windings one grid step (5.08 mm) apart when the symbol has three or more winding sections, and at most two grid steps (10.16 mm) when it has two. The two-winding current transformers keep 10.16 mm on purpose; do not tighten them. Any wider gap needs a `ki_winding_gap` property with a reason.
 - When a review finds a mistake that a check could catch, add a lint rule with tests in `tools/test_kicad_sym_lint.py`. When it cannot be checked mechanically, add it to the guidelines and to this list.
 - `tools/sync_project_lib_table.py` updates a consumer project's `sym-lib-table` when this repo is a submodule. It is run by hand. `--check` is for the consumer's CI. Do not rewrite schematic `lib_id`s from that script.
+- Panel power nets belong in `Power-Symbols` as `(power global)` ports, not as global labels. Incoming feeds get exactly one `PWR_FLAG` at the entry; a device that sources a rail uses `power_out`. Do not scatter `PWR_FLAG` to silence ERC.
 - Run `pre-commit run --all-files` and `python -m unittest` in `tools/` before pushing. Both run in CI.

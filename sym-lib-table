@@ -41,6 +41,7 @@
 	(lib (name "Power-Littelfuse") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Power-Littelfuse.kicad_sym") (options "") (descr "Littelfuse Class CC fuse holders"))
 	(lib (name "Power-Murrelektronik") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Power-Murrelektronik.kicad_sym") (options "") (descr "Murrelektronik control transformers"))
 	(lib (name "Power-Rhino") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Power-Rhino.kicad_sym") (options "") (descr "RHINO SELECT power supplies"))
+	(lib (name "Power-Symbols") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Power-Symbols.kicad_sym") (options "") (descr "Global power ports and PWR_FLAG for panel nets"))
 	(lib (name "Relay-IEC") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/Relay-IEC.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "RelayIndustrial") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/RelayIndustrial.kicad_sym") (options "") (descr "Industrial control panel symbols"))
 	(lib (name "RelayIndustrial-AllenBradley") (type "KiCad") (uri "${KICAD_INDUSTRIAL_LIBS}/symbol/RelayIndustrial-AllenBradley.kicad_sym") (options "") (descr "Industrial control panel symbols"))

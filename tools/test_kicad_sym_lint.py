@@ -478,5 +478,111 @@ class IgnoreTests(unittest.TestCase):
         self.assertNotIn("error\t", result.stderr)
 
 
+def power_port_library(name, extra_unit="", pin_type="power_in", power="(power global)", extra=""):
+    pin = (
+        f'(pin {pin_type} line (at 0 0 0) (length 0) '
+        f'(name "~" (effects (font (size 1.27 1.27)))) '
+        f'(number "1" (effects (font (size 1.27 1.27)))))'
+    )
+    body = pin
+    desc = f'Power symbol creates a global label with name \\"{name}\\"'
+    return f"""(kicad_symbol_lib
+  (version 20251024)
+  (symbol "{name}"
+    {power}
+    (pin_numbers (hide yes))
+    (pin_names (offset 0) (hide yes))
+    (in_bom no)
+    (on_board no)
+    (property "Reference" "#PWR" (at 0 0 0) (do_not_autoplace no) (hide yes)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "{name}" (at 0 1.27 0) (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Description" "{desc}" (at 0 0 0) (hide yes)
+      (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "global power" (at 0 0 0) (hide yes)
+      (effects (font (size 1.27 1.27))))
+    {extra}
+    {extra_unit}
+    (symbol "{name}_1_1"
+      {body}
+    )
+  )
+)
+"""
+
+
+class PowerSymbolTests(unittest.TestCase):
+    def found(self, text, filename="symbol/Power-Symbols.kicad_sym"):
+        return findings_for(text, filename, "power-symbol")
+
+    def test_good_port_passes_device_rules(self):
+        text = power_port_library("+24V")
+        for rule in (
+            "field-center",
+            "pin-bidirectional",
+            "pin-number-visible",
+            "pin-length",
+            "power-symbol",
+        ):
+            self.assertEqual(findings_for(text, "symbol/Power-Symbols.kicad_sym", rule), [])
+
+    def test_missing_autoplace_fails(self):
+        text = power_port_library("+24V").replace("(do_not_autoplace yes)", "(do_not_autoplace no)")
+        found = self.found(text)
+        self.assertTrue(any(item.where.endswith("#Value-autoplace") for item in found), found)
+
+    def test_wrong_description_fails(self):
+        text = power_port_library("+24V").replace(
+            'Power symbol creates a global label with name \\"+24V\\"',
+            "copied from power:AC",
+        )
+        self.assertTrue(self.found(text))
+        self.assertEqual(len(findings_for(text, "symbol/Power-Symbols.kicad_sym", "description")), 1)
+
+    def test_leftover_unit0_fails(self):
+        extra = '(symbol "+24V_0_1" (circle (center 0 0) (radius 1.905) (stroke (width 0) (type solid)) (fill (type none))))'
+        found = self.found(power_port_library("+24V", extra_unit=extra))
+        self.assertTrue(any(item.where.endswith("#unit0") for item in found), found)
+
+    def test_body_graphics_on_a_port_fail(self):
+        extra = (
+            '(polyline (pts (xy 0 0) (xy -1.27 0)) '
+            '(stroke (width 0) (type solid)) (fill (type none)))'
+        )
+        text = power_port_library("+24V").replace(
+            '(symbol "+24V_1_1"',
+            '(symbol "+24V_1_1"\n      ' + extra,
+        )
+        found = self.found(text)
+        self.assertTrue(any(item.where.endswith("#graphics") for item in found), found)
+
+    def test_flag_must_not_be_global_power(self):
+        text = power_port_library("PWR_FLAG", pin_type="power_out", power="(power global)")
+        text = text.replace('"#PWR"', '"#FLG"')
+        text = text.replace(
+            'Power symbol creates a global label with name \\"PWR_FLAG\\"',
+            "Power flag for ERC",
+        )
+        found = self.found(text)
+        self.assertTrue(any("not-global-net" in item.where for item in found), found)
+
+    def test_good_flag_passes(self):
+        text = power_port_library("PWR_FLAG", pin_type="power_out", power="")
+        text = text.replace('"#PWR"', '"#FLG"')
+        text = text.replace(
+            'Power symbol creates a global label with name \\"PWR_FLAG\\"',
+            "Power flag; place one at the panel feed so ERC sees a power_out driver.",
+        )
+        self.assertEqual(self.found(text), [])
+        self.assertEqual(findings_for(text, "symbol/Power-Symbols.kicad_sym", "pin-bidirectional"), [])
+
+    def test_library_file_is_clean(self):
+        path = lint.ROOT / "symbol" / "Power-Symbols.kicad_sym"
+        findings = []
+        lint.check_file(path, findings)
+        self.assertEqual(findings, [], [item.format() for item in findings])
+
+
 if __name__ == "__main__":
     unittest.main()
