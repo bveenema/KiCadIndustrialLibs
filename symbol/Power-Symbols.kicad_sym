@@ -206,7 +206,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "+12V_Safe"
+	(symbol "+12V_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -411,7 +411,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "+24V_Safe"
+	(symbol "+24V_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -616,7 +616,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "+5V_Safe"
+	(symbol "+5V_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -923,7 +923,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "24VAC_Safe"
+	(symbol "24VAC_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1128,7 +1128,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "AC/L_Safe"
+	(symbol "AC/L_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1333,7 +1333,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "AC/N_Safe"
+	(symbol "AC/N_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1538,7 +1538,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "L1_Safe"
+	(symbol "L1_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1743,7 +1743,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "L2_Safe"
+	(symbol "L2_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1948,7 +1948,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "L3_Safe"
+	(symbol "L3_Safe"
 		(power global)
 		(pin_numbers
 			(hide yes)

@@ -24,7 +24,7 @@ WIRE_MM = 10
 
 def symbol_names(text: str) -> list[str]:
     names = []
-    for match in re.finditer(r'^\t\(symbol "([^"]+)"', text, re.MULTILINE):
+    for match in re.finditer(r'^\s*\(symbol "([^"]+)"', text, re.MULTILINE):
         name = match.group(1)
         if "_0_" in name or "_1_" in name:
             continue
