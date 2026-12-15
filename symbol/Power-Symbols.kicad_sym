@@ -28,14 +28,14 @@
 			)
 		)
 		(property "Value" "+10V"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -83,26 +83,6 @@
 			)
 		)
 		(symbol "+10V_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.27 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.27 1.27) (xy -1.27 -1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -150,14 +130,14 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -205,26 +185,6 @@
 			)
 		)
 		(symbol "+12V_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.27 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.27 1.27) (xy -1.27 -1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -272,14 +232,14 @@
 			)
 		)
 		(property "Value" "+24V"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -327,26 +287,6 @@
 			)
 		)
 		(symbol "+24V_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.27 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.27 1.27) (xy -1.27 -1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -394,14 +334,14 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -449,26 +389,6 @@
 			)
 		)
 		(symbol "+5V_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.27 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.27 1.27) (xy -1.27 -1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -516,14 +436,14 @@
 			)
 		)
 		(property "Value" "0V"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -571,46 +491,6 @@
 			)
 		)
 		(symbol "0V_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.27 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.27 1.905) (xy -1.27 -1.905))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -1.905 1.27) (xy -1.905 -1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -2.54 0.635) (xy -2.54 -0.635))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -658,14 +538,14 @@
 			)
 		)
 		(property "Value" "24VAC"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -713,30 +593,6 @@
 			)
 		)
 		(symbol "24VAC_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -784,14 +640,14 @@
 			)
 		)
 		(property "Value" "AC/L"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -839,30 +695,6 @@
 			)
 		)
 		(symbol "AC/L_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -910,14 +742,14 @@
 			)
 		)
 		(property "Value" "AC/N"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -965,30 +797,6 @@
 			)
 		)
 		(symbol "AC/N_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -1036,14 +844,14 @@
 			)
 		)
 		(property "Value" "L1"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1091,30 +899,6 @@
 			)
 		)
 		(symbol "L1_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -1162,14 +946,14 @@
 			)
 		)
 		(property "Value" "L2"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1217,30 +1001,6 @@
 			)
 		)
 		(symbol "L2_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -1288,14 +1048,14 @@
 			)
 		)
 		(property "Value" "L3"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1343,30 +1103,6 @@
 			)
 		)
 		(symbol "L3_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -1414,14 +1150,14 @@
 			)
 		)
 		(property "Value" "N"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1469,30 +1205,6 @@
 			)
 		)
 		(symbol "N_1_1"
-			(arc
-				(start -2.54 0)
-				(mid -1.905 0.635)
-				(end -1.27 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(arc
-				(start -1.27 0)
-				(mid -0.635 -0.635)
-				(end 0 0)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)
@@ -1540,14 +1252,14 @@
 			)
 		)
 		(property "Value" "PE"
-			(at -5.08 0 0)
+			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1595,57 +1307,6 @@
 			)
 		)
 		(symbol "PE_1_1"
-			(polyline
-				(pts (xy 0 0) (xy -1.016 0))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(circle
-				(center -2.032 0)
-				(radius 1.016)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -3.302 1.524) (xy -3.302 -1.524))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -3.81 1.016) (xy -3.81 -1.016))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
-			(polyline
-				(pts (xy -4.318 0.508) (xy -4.318 -0.508))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
-			)
 			(pin power_in line
 				(at 0 0 0)
 				(length 0)

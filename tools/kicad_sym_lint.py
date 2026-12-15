@@ -133,7 +133,7 @@ MESSAGES = {
     "datasheet-document": "Datasheet must link the document itself: a .pdf URL, or a download URL listed under datasheet_downloads in tools/kicad-sym-lint.yaml. A bare domain or a product page is not a datasheet.",
     "winding-gap": "Two windings on one baseline are too far apart. With 3 or more winding sections in the symbol the gap is at most 5.08 mm (one grid step); with 2 sections it is at most 10.16 mm.",
     "terminal-row": "A pin listed in ki_terminal_rows is missing, off its row, facing another way, or out of order. Every terminal on one strip, shield and PE included, sits in that strip's row in strip order.",
-    "power-symbol": "A global power symbol needs (power global), one visible power_in pin of length 0 named ~, hidden #PWR, Value equal to the symbol name with do_not_autoplace, and Description matching that net name. PWR_FLAG needs a visible power_out pin, is not a global power net, and is excluded from BOM and board. Do not keep a leftover _0_1 unit.",
+    "power-symbol": "A global power symbol needs (power global), one visible power_in pin of length 0 named ~, hidden #PWR, Value equal to the symbol name with do_not_autoplace, no body graphics, and Description matching that net name. PWR_FLAG needs a visible power_out pin, is not a global power net, and is excluded from BOM and board. Do not keep a leftover _0_1 unit.",
     "suppress-missing-reason": "A kicad-sym-lint suppression has no reason.",
 }
 
@@ -998,6 +998,8 @@ def check_power_symbol(symbol, where_file, findings, mode):
             hit("not-global-net")
     if not hidden_pin_numbers(symbol):
         hit("pin-numbers")
+    if body_primitives(symbol):
+        hit("graphics")
 
 
 def check_symbol(path, symbol, where_file, findings):

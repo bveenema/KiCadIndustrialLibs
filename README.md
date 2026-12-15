@@ -27,7 +27,7 @@ Add KIL to the **project** symbol library table, never the Global table.
 
 ### Power symbols and ERC
 
-`Power-Symbols` is the library for named power nets on a panel sheet. Each port is a KiCad `(power global)` symbol (KLC S7.1): one visible `power_in` pin, hidden reference `#PWR`, Value equal to the net name. Prefer these over global labels so the net has no label direction or page-ref chrome.
+`Power-Symbols` is the library for named power nets on a panel sheet. Each port is a KiCad `(power global)` symbol (KLC S7.1): one visible `power_in` pin, hidden reference `#PWR`, Value equal to the net name. Ports are **text only** (no bar, sine, or earth mark). A ground-style graphic on `0V` reads as earth to electricians; Ben's call is the net name alone. Prefer these over global labels so the net has no label direction or page-ref chrome.
 
 A `power_in` pin is not a source. ERC still wants a driver:
 

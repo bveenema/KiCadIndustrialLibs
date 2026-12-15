@@ -15,15 +15,14 @@ not a `*-IEC` device library.
 - Reference `#PWR`, hidden. Value is the net name, visible, with
   `do_not_autoplace` set so KiCad keeps the library placement. Description is
   exactly `Power symbol creates a global label with name "<net>"`.
-- Graphics and Value sit to the left of the pin so every port reads the same
-  way on a sheet. Value does not sit on the graphic or the pin.
-- Draw graphics in the `_1_1` unit with the pin. Do not keep a `_0_1` unit.
-  Stock `power:AC` stores the circle-and-sine in `_0_1`; a copy that drops
-  that unit still shows a selection ghost in the schematic.
-- `PWR_FLAG` is not a global power net. It is one visible `power_out` pin,
-  reference `#FLG`, excluded from BOM and board. Place one at the panel
-  entry of a feed that has no `power_out` on a device symbol. Do not scatter
-  flags to clear ERC.
+- Ports are text only: no bar, sine, ground, or earth body. Electricians
+  read a ground-style mark on `0V` as earth. Value sits at `(0, 1.27)` with
+  left justify, just above the pin on a horizontal rail. Do not keep a
+  `_0_1` unit (stock `power:AC` hid its circle there).
+- `PWR_FLAG` is not a global power net. It keeps its flag graphic. It is one
+  visible `power_out` pin, reference `#FLG`, excluded from BOM and board.
+  Place one at the panel entry of a feed that has no `power_out` on a device
+  symbol. Do not scatter flags to clear ERC.
 
 ERC: `power_in` needs a driver. Real sources use `power_out` on the device.
 Incoming L1/L2/L3, AC/L, and AC/N take one flag at the entry.
@@ -216,7 +215,8 @@ radius of a winding curl, manufacturer parts in a `*-IEC` library
 (`datasheet-document`), windings on one baseline further apart than one grid
 step (two grid steps when the symbol has only two winding sections)
 (`winding-gap`), pins that break a symbol's `ki_terminal_rows`
-(`terminal-row`), and KLC S7.1 shape on global power symbols (`power-symbol`).
+(`terminal-row`), and KLC S7.1 shape on global power symbols (`power-symbol`,
+including no body graphics on ports).
 Severity is in `tools/kicad-sym-lint.yaml`. Global power symbols skip the
 device pin rules (bidirectional, 3.81 mm, visible pin numbers, Value at 0,0).
 

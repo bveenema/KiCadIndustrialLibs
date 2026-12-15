@@ -484,7 +484,7 @@ def power_port_library(name, extra_unit="", pin_type="power_in", power="(power g
         f'(name "~" (effects (font (size 1.27 1.27)))) '
         f'(number "1" (effects (font (size 1.27 1.27)))))'
     )
-    body = f'(polyline (pts (xy 0 0) (xy -1.27 0)) (stroke (width 0) (type solid)) (fill (type none)))\n{pin}'
+    body = pin
     desc = f'Power symbol creates a global label with name \\"{name}\\"'
     return f"""(kicad_symbol_lib
   (version 20251024)
@@ -496,8 +496,8 @@ def power_port_library(name, extra_unit="", pin_type="power_in", power="(power g
     (on_board no)
     (property "Reference" "#PWR" (at 0 0 0) (do_not_autoplace no) (hide yes)
       (effects (font (size 1.27 1.27))))
-    (property "Value" "{name}" (at -5.08 0 0) (do_not_autoplace yes)
-      (effects (font (size 1.27 1.27)) (justify right)))
+    (property "Value" "{name}" (at 0 1.27 0) (do_not_autoplace yes)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Description" "{desc}" (at 0 0 0) (hide yes)
       (effects (font (size 1.27 1.27))))
     (property "ki_keywords" "global power" (at 0 0 0) (hide yes)
@@ -544,6 +544,18 @@ class PowerSymbolTests(unittest.TestCase):
         extra = '(symbol "+24V_0_1" (circle (center 0 0) (radius 1.905) (stroke (width 0) (type solid)) (fill (type none))))'
         found = self.found(power_port_library("+24V", extra_unit=extra))
         self.assertTrue(any(item.where.endswith("#unit0") for item in found), found)
+
+    def test_body_graphics_on_a_port_fail(self):
+        extra = (
+            '(polyline (pts (xy 0 0) (xy -1.27 0)) '
+            '(stroke (width 0) (type solid)) (fill (type none)))'
+        )
+        text = power_port_library("+24V").replace(
+            '(symbol "+24V_1_1"',
+            '(symbol "+24V_1_1"\n      ' + extra,
+        )
+        found = self.found(text)
+        self.assertTrue(any(item.where.endswith("#graphics") for item in found), found)
 
     def test_flag_must_not_be_global_power(self):
         text = power_port_library("PWR_FLAG", pin_type="power_out", power="(power global)")
