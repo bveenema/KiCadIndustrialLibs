@@ -10,7 +10,9 @@ parent needs that parent in the same library; a single orderable part
 stands alone; manufacturer parts stay out of
 *-IEC libraries; a datasheet link is a document, not a web page; separate
 windings on one baseline sit no more than one grid step apart (two grid
-steps when the symbol has only two winding sections). A winding
+steps when the symbol has only two winding sections); global power symbols
+follow KLC S7.1 (visible power_in, length 0, hidden #PWR) instead of the
+device pin rules. A winding
 curl is a run of semicircles chained on a straight line. Other arcs are not
 checked.
 
@@ -112,13 +114,14 @@ RULES = (
     "datasheet-document",
     "winding-gap",
     "terminal-row",
+    "power-symbol",
 )
 
 MESSAGES = {
     "parse": "This library is not valid KiCad s-expression and was not checked.",
     "field-center": "Put Reference and Value at 0,0.",
     "pin-grid": "Move this pin onto the 5.08 mm (200 mil) grid.",
-    "pin-length": "Pin length must be 3.81 mm (150 mil). PLC and panel IO symbols may use 7.62 mm (300 mil).",
+    "pin-length": "Pin length must be 3.81 mm (150 mil). PLC and panel IO symbols may use 7.62 mm (300 mil). Global power symbols and PWR_FLAG use length 0.",
     "keywords": "Fill in ki_keywords.",
     "description": "Write a description, and do not say what the symbol was derived from.",
     "extends-parent": "A symbol that extends another needs that parent in the same library.",
@@ -130,6 +133,7 @@ MESSAGES = {
     "datasheet-document": "Datasheet must link the document itself: a .pdf URL, or a download URL listed under datasheet_downloads in tools/kicad-sym-lint.yaml. A bare domain or a product page is not a datasheet.",
     "winding-gap": "Two windings on one baseline are too far apart. With 3 or more winding sections in the symbol the gap is at most 5.08 mm (one grid step); with 2 sections it is at most 10.16 mm.",
     "terminal-row": "A pin listed in ki_terminal_rows is missing, off its row, facing another way, or out of order. Every terminal on one strip, shield and PE included, sits in that strip's row in strip order.",
+    "power-symbol": "A global power symbol needs (power global), one visible power_in pin of length 0 named ~, hidden #PWR, Value equal to the symbol name with do_not_autoplace, and Description matching that net name. PWR_FLAG needs a visible power_out pin, is not a global power net, and is excluded from BOM and board. Do not keep a leftover _0_1 unit.",
     "suppress-missing-reason": "A kicad-sym-lint suppression has no reason.",
 }
 
@@ -871,6 +875,131 @@ def terminal_row_findings(symbol, name):
     return bad
 
 
+POWER_PORT_DESCRIPTION = 'Power symbol creates a global label with name "{0}"'
+
+
+def prop_hidden(prop):
+    if prop is None:
+        return False
+    hide = kid(prop, "hide")
+    if hide is not None:
+        return atom(hide, 1, "yes") != "no"
+    effects = kid(prop, "effects")
+    if effects is None:
+        return False
+    return kid(effects, "hide") is not None
+
+
+def prop_do_not_autoplace(prop):
+    if prop is None:
+        return False
+    node = kid(prop, "do_not_autoplace")
+    if node is None:
+        return False
+    return atom(node, 1, "yes") != "no"
+
+
+def pin_hidden(pin):
+    hide = kid(pin, "hide")
+    if hide is None:
+        return False
+    return atom(hide, 1, "yes") != "no"
+
+
+def power_mode(symbol):
+    """'global', 'local', 'flag', or None.
+
+    A flag is a single power_out pin excluded from BOM and board, used to
+    drive ERC on a net that already has a name. It is not a global power net.
+    """
+    node = kid(symbol, "power")
+    if node is not None:
+        if atom(node, 1, "global") == "local":
+            return "local"
+        return "global"
+    pins = pins_of(symbol)
+    if len(pins) != 1 or atom(pins[0], 1, "") != "power_out":
+        return None
+    in_bom = kid(symbol, "in_bom")
+    on_board = kid(symbol, "on_board")
+    if in_bom is None or on_board is None:
+        return None
+    if atom(in_bom, 1, "") == "no" and atom(on_board, 1, "") == "no":
+        return "flag"
+    return None
+
+
+def check_power_symbol(symbol, where_file, findings, mode):
+    name = symbol[1]
+
+    def hit(tag):
+        findings.append(Finding("power-symbol", where_file, f"{name}#{tag}"))
+
+    pins = pins_of(symbol)
+    if len(pins) != 1:
+        hit("pin-count")
+    pin = pins[0] if pins else None
+
+    in_bom = kid(symbol, "in_bom")
+    on_board = kid(symbol, "on_board")
+    if in_bom is None or atom(in_bom, 1, "") != "no":
+        hit("in_bom")
+    if on_board is None or atom(on_board, 1, "") != "no":
+        hit("on_board")
+
+    val = prop_node(symbol, "Value")
+    if not prop_do_not_autoplace(val):
+        hit("Value-autoplace")
+    if prop_hidden(val):
+        hit("Value-hidden")
+
+    if pin is not None:
+        if pin_hidden(pin):
+            hit("pin-hidden")
+        length = kid(pin, "length")
+        if length is None or not near(fnum(atom(length, 1)), 0.0, 0.05):
+            hit("pin-length")
+        pname = kid(pin, "name")
+        if atom(pname, 1, "") != "~":
+            hit("pin-name")
+        number = kid(pin, "number")
+        if atom(number, 1, "") != "1":
+            hit("pin-number")
+
+    for child in kids(symbol, "symbol"):
+        if len(child) > 1 and child[1] == f"{name}_0_1":
+            hit("unit0")
+            break
+
+    if mode == "flag":
+        if kid(symbol, "power") is not None:
+            hit("not-global-net")
+        ref = prop_node(symbol, "Reference")
+        if prop_value(symbol, "Reference") != "#FLG" or not prop_hidden(ref):
+            hit("Reference")
+        if pin is not None and atom(pin, 1, "") != "power_out":
+            hit("pin-type")
+        return
+
+    power = kid(symbol, "power")
+    if power is None or atom(power, 1, "global") == "local":
+        hit("global")
+    ref = prop_node(symbol, "Reference")
+    if prop_value(symbol, "Reference") != "#PWR" or not prop_hidden(ref):
+        hit("Reference")
+    if prop_value(symbol, "Value") != name:
+        hit("Value")
+    expected = POWER_PORT_DESCRIPTION.format(name)
+    if prop_value(symbol, "Description") != expected:
+        hit("Description")
+    if pin is not None and atom(pin, 1, "") != "power_in":
+        hit("pin-type")
+        if atom(pin, 1, "") == "power_out":
+            hit("not-global-net")
+    if not hidden_pin_numbers(symbol):
+        hit("pin-numbers")
+
+
 def check_symbol(path, symbol, where_file, findings):
     if len(symbol) < 2 or not isinstance(symbol[1], str):
         return
@@ -880,11 +1009,15 @@ def check_symbol(path, symbol, where_file, findings):
     lib_name = path.stem
     extends = kid(symbol, "extends")
     parent_name = atom(extends, 1, "") if extends is not None else ""
+    mode = power_mode(symbol)
 
-    for field in ("Reference", "Value"):
-        prop = prop_node(symbol, field)
-        if prop is None or not at_origin(prop):
-            findings.append(Finding("field-center", where_file, f"{name}#{field}"))
+    if mode is None:
+        for field in ("Reference", "Value"):
+            prop = prop_node(symbol, field)
+            if prop is None or not at_origin(prop):
+                findings.append(Finding("field-center", where_file, f"{name}#{field}"))
+    else:
+        check_power_symbol(symbol, where_file, findings, mode)
 
     keywords = prop_value(symbol, "ki_keywords").strip()
     if not keywords:
@@ -908,7 +1041,7 @@ def check_symbol(path, symbol, where_file, findings):
     if parent_name and parent_name == name:
         findings.append(Finding("extends-parent", where_file, name + "#self"))
 
-    if hidden_pin_numbers(symbol):
+    if mode is None and hidden_pin_numbers(symbol):
         findings.append(Finding("pin-number-visible", where_file, name))
 
     prims = body_primitives(symbol)
@@ -922,10 +1055,10 @@ def check_symbol(path, symbol, where_file, findings):
         number = kid(pin, "number")
         num = atom(number, 1, "?") if number is not None else "?"
         tag = f"{name}#{num}"
-        if number_hidden(pin):
+        if mode is None and number_hidden(pin):
             findings.append(Finding("pin-number-visible", where_file, tag))
         ptype = atom(pin, 1, "")
-        if ptype != "bidirectional":
+        if mode is None and ptype != "bidirectional":
             findings.append(Finding("pin-bidirectional", where_file, tag))
         if at is None or len(at) < 3:
             findings.append(Finding("pin-grid", where_file, tag))
@@ -937,7 +1070,12 @@ def check_symbol(path, symbol, where_file, findings):
             findings.append(Finding("pin-length", where_file, tag))
             continue
         plen = fnum(atom(length, 1))
-        ok_len = near(plen, PIN_STD, 0.05) or (allow_io is not None and near(plen, allow_io, 0.05))
+        if mode is not None:
+            ok_len = near(plen, 0.0, 0.05)
+        else:
+            ok_len = near(plen, PIN_STD, 0.05) or (
+                allow_io is not None and near(plen, allow_io, 0.05)
+            )
         if not ok_len:
             findings.append(Finding("pin-length", where_file, tag))
         angle = fnum(at[3]) if len(at) > 3 else 0.0

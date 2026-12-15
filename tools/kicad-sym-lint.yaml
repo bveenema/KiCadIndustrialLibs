@@ -20,6 +20,7 @@ severity:
   datasheet-document: error
   winding-gap: error
   terminal-row: error
+  power-symbol: error
 
 # Per-file or per-symbol suppressions. reason is required.
 # Do not add Power-Murrelektronik, or an IEC transformer symbol in Power-IEC, here. Those have no exceptions.
