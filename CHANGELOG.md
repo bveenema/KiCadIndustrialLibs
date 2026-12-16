@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Restore stock KiCad `power:PWR_FLAG` graphics in `Power-Symbols` (diamond on a short stem, Value centered at `(0, 3.81)`). Review sheet PNG updated.
+- Restore stock KiCad `power:PWR_FLAG` graphics in `Power-Symbols` (diamond on a short stem, Value centered at `(0, 3.81)`, empty pin name). `power-symbol` lint allows that pin name on `PWR_FLAG`. Review sheet PNG updated.
 - Add nine `_Safe` text-only ports to `Power-Symbols` for safety-switched rails (`L1_Safe` `L2_Safe` `L3_Safe` `AC/L_Safe` `AC/N_Safe` `24VAC_Safe` `+24V_Safe` `+12V_Safe` `+5V_Safe`). Each copies its base port; Description names the base rail after a safety device. `power-symbol` lint accepts that Description shape on `_Safe` names. See issue #24.
 - Add `Power-Symbols` (`symbol/Power-Symbols.kicad_sym`): KiCad global power ports for panel nets (`L1` `L2` `L3` `N` `AC/L` `AC/N` `24VAC` `+24V` `+12V` `+10V` `+5V` `0V` `PE`) and `PWR_FLAG`. Ports are text only (Value just above the pin); `PWR_FLAG` keeps the flag graphic. Nickname is dashed like the other libraries. Incoming feeds take one `PWR_FLAG` at the entry; device symbols that source a rail use `power_out`. `power-symbol` lint checks KLC S7.1 shape, forbids body graphics on ports, and rejects a leftover `_0_1` unit. See issue #22.
 - `MPW40-3-D025` numbers its poles 1/3/5 top-down on the line side and 2/4/6 top-down on the load side, the same order as `MPW40-3-U004`, `LST25`, and the contactors. On `ESV751N04TXB` the PE pin points outward from the body. `Source_1P` has a body: a rectangle, an AC mark, and an earth mark. The connection points stay where the washline sheet wires them.

@@ -28,7 +28,8 @@ not a `*-IEC` device library.
   read a ground-style mark on `0V` as earth. Value sits at `(0, 1.27)` with
   left justify, just above the pin on a horizontal rail. Do not keep a
   `_0_1` unit (stock `power:AC` hid its circle there).
-- `PWR_FLAG` is not a global power net. It keeps its flag graphic. It is one
+- `PWR_FLAG` is not a global power net. It keeps the stock KiCad diamond-on-a-stem
+  graphic (not the triangle-on-a-pole variant). It is one
   visible `power_out` pin, reference `#FLG`, excluded from BOM and board.
   Place one at the panel entry of a feed that has no `power_out` on a device
   symbol. Do not scatter flags to clear ERC.

@@ -2349,7 +2349,7 @@
 			(pin power_out line
 				(at 0 0 0)
 				(length 0)
-				(name "~"
+				(name ""
 					(effects
 						(font
 							(size 1.27 1.27)
