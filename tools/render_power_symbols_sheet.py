@@ -56,22 +56,23 @@ def draw_port(draw: ImageDraw.ImageDraw, cx: int, cy: int, label: str, font: Ima
 
 def draw_flag(draw: ImageDraw.ImageDraw, cx: int, cy: int, font: ImageFont.ImageFont) -> None:
     scale = PX_PER_MM
-    pole_top = cy - int(3.81 * scale)
-    draw.line([(cx, cy), (cx, pole_top)], fill=(0, 0, 0), width=2)
-    draw.polygon(
-        [
-            (cx, pole_top),
-            (cx - int(2.54 * scale), cy - int(1.27 * scale)),
-            (cx, cy - int(2.54 * scale)),
-        ],
-        fill=(0, 0, 0),
-    )
-    draw.text(
-        (cx - int(3.81 * scale), cy - int(5.08 * scale)),
-        "PWR_FLAG",
-        fill=(0, 0, 180),
-        font=font,
-    )
+
+    def pt(x_mm: float, y_mm: float) -> tuple[int, int]:
+        return (cx + int(x_mm * scale), cy - int(y_mm * scale))
+
+    diamond = [
+        pt(0, 0),
+        pt(0, 1.27),
+        pt(-1.016, 1.905),
+        pt(0, 2.54),
+        pt(1.016, 1.905),
+        pt(0, 1.27),
+    ]
+    draw.line(diamond, fill=(0, 0, 0), width=2)
+    bbox = draw.textbbox((0, 0), "PWR_FLAG", font=font)
+    tw = bbox[2] - bbox[0]
+    value_y = cy - int(3.81 * scale)
+    draw.text((cx - tw // 2, value_y - (bbox[3] - bbox[1])), "PWR_FLAG", fill=(0, 0, 180), font=font)
 
 
 def render(out_path: Path) -> None:

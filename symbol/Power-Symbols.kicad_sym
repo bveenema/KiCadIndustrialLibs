@@ -2280,14 +2280,13 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at -3.81 2.54 0)
+			(at 0 3.81 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -2336,14 +2335,16 @@
 		)
 		(symbol "PWR_FLAG_1_1"
 			(polyline
-				(pts (xy 0 0) (xy 0 3.81) (xy -2.54 2.54) (xy 0 1.27))
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill
-				(type none)
-			)
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
 			)
 			(pin power_out line
 				(at 0 0 0)
