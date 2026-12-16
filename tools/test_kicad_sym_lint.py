@@ -516,6 +516,13 @@ class PowerSymbolTests(unittest.TestCase):
     def found(self, text, filename="symbol/Power-Symbols.kicad_sym"):
         return findings_for(text, filename, "power-symbol")
 
+    def test_safe_port_description(self):
+        text = power_port_library("L1_Safe").replace(
+            'Power symbol creates a global label with name \\"L1_Safe\\"',
+            "L1 after a safety device (safety contactor, STO output)",
+        )
+        self.assertEqual(self.found(text), [])
+
     def test_good_port_passes_device_rules(self):
         text = power_port_library("+24V")
         for rule in (
@@ -570,11 +577,24 @@ class PowerSymbolTests(unittest.TestCase):
     def test_good_flag_passes(self):
         text = power_port_library("PWR_FLAG", pin_type="power_out", power="")
         text = text.replace('"#PWR"', '"#FLG"')
+        text = text.replace('(name "~"', '(name ""')
         text = text.replace(
             'Power symbol creates a global label with name \\"PWR_FLAG\\"',
             "Power flag; place one at the panel feed so ERC sees a power_out driver.",
         )
         self.assertEqual(self.found(text), [])
+
+    def test_flag_pin_name_must_be_empty(self):
+        text = power_port_library("PWR_FLAG", pin_type="power_out", power="")
+        text = text.replace('"#PWR"', '"#FLG"')
+        text = text.replace('(name "~"', '(name ""')
+        text = text.replace(
+            'Power symbol creates a global label with name \\"PWR_FLAG\\"',
+            "Power flag; place one at the panel feed so ERC sees a power_out driver.",
+        )
+        self.assertEqual(self.found(text), [])
+        text = text.replace('(name ""', '(name "pwr"')
+        self.assertTrue(any(item.where.endswith("#pin-name") for item in self.found(text)))
         self.assertEqual(findings_for(text, "symbol/Power-Symbols.kicad_sym", "pin-bidirectional"), [])
 
     def test_library_file_is_clean(self):

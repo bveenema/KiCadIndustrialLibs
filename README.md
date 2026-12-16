@@ -14,7 +14,7 @@ In this repository, both atomic and non-atomic libraries are included. For insta
 
 ## Libraries
 
-Each file in `symbol/` is one KiCad symbol library. The name of the file is the library name. `Motor-StepperOnline` holds StepperOnline motors, starting with the integrated servo `Integrated Servo Motor - iSV`. `Power-IEC` holds the generic power-distribution symbols: circuit breakers, IEC fuses (`Fuse_1P`, `Fuse_2P`, `Fuse_3P`), IEC transformers, autotransformers, current transformers, and the control transformer, plus the line filter, power cable, power entry, plugs, supply, and switches. `Power-Murrelektronik` holds Murrelektronik parts, starting with the MST 630 VA control transformer `MST0630-208-550-2x115_86149` (AutomationDirect 86149). `Power-Symbols` holds global power ports for panel nets (`L1`, `+24V`, `PE`, …) and `PWR_FLAG`. `*-IEC` libraries hold generics only; a part with a manufacturer goes in a `<Category>-<Manufacturer>` library.
+Each file in `symbol/` is one KiCad symbol library. The name of the file is the library name. `Motor-StepperOnline` holds StepperOnline motors, starting with the integrated servo `Integrated Servo Motor - iSV`. `Power-IEC` holds the generic power-distribution symbols: circuit breakers, IEC fuses (`Fuse_1P`, `Fuse_2P`, `Fuse_3P`), IEC transformers, autotransformers, current transformers, and the control transformer, plus the line filter, power cable, power entry, plugs, supply, and switches. `Power-Murrelektronik` holds Murrelektronik parts, starting with the MST 630 VA control transformer `MST0630-208-550-2x115_86149` (AutomationDirect 86149). `Power-Symbols` holds global power ports for panel nets (`L1`, `+24V`, `PE`, `L1_Safe`, …) and `PWR_FLAG`. A `_Safe` suffix marks the same net name after a safety contactor or STO output. `*-IEC` libraries hold generics only; a part with a manufacturer goes in a `<Category>-<Manufacturer>` library.
 
 `Passive-IEC` holds a generic IEC potentiometer (`Potentiometer`). `Passive-AutomationDirect` holds AutomationDirect panel potentiometers, starting with `ECX2300-10K`, which extends `Potentiometer`. Fuse holders and blocks live in the manufacturer library for the brand on the part: `Power-AutomationDirect` for the Edison EHCC holders (with the WEG manual motor protectors), `Power-Littelfuse` for LFPSC, and `Power-Eaton` for the Eaton Bussmann CHCC holders and the Bussmann Class T block.
 
@@ -32,7 +32,7 @@ Add KIL to the **project** symbol library table, never the Global table.
 A `power_in` pin is not a source. ERC still wants a driver:
 
 - A device that actually produces the rail (a 24 V PSU output, `Source_1P`, a transformer secondary) uses `power_out` on that pin.
-- A net that enters the panel from outside (incoming `L1` / `L2` / `L3`, `AC/L`, `AC/N`) gets **exactly one** `PWR_FLAG` at the entry point. `PWR_FLAG` is a flag with a `power_out` pin; it is not a global net and it is excluded from BOM and board.
+- A net that enters the panel from outside (incoming `L1` / `L2` / `L3`, `AC/L`, `AC/N`, and the `_Safe` rails fed from a safety output) gets **exactly one** `PWR_FLAG` at that feed's entry point. `PWR_FLAG` is a flag with a `power_out` pin; it is not a global net and it is excluded from BOM and board.
 - Do not scatter `PWR_FLAG` around the sheet to silence ERC. Extra flags hide a missing driver; they do not make the net safer.
 
 ## Using KIL as a submodule

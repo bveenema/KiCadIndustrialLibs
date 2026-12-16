@@ -133,7 +133,7 @@ MESSAGES = {
     "datasheet-document": "Datasheet must link the document itself: a .pdf URL, or a download URL listed under datasheet_downloads in tools/kicad-sym-lint.yaml. A bare domain or a product page is not a datasheet.",
     "winding-gap": "Two windings on one baseline are too far apart. With 3 or more winding sections in the symbol the gap is at most 5.08 mm (one grid step); with 2 sections it is at most 10.16 mm.",
     "terminal-row": "A pin listed in ki_terminal_rows is missing, off its row, facing another way, or out of order. Every terminal on one strip, shield and PE included, sits in that strip's row in strip order.",
-    "power-symbol": "A global power symbol needs (power global), one visible power_in pin of length 0 named ~, hidden #PWR, Value equal to the symbol name with do_not_autoplace, no body graphics, and Description matching that net name. PWR_FLAG needs a visible power_out pin, is not a global power net, and is excluded from BOM and board. Do not keep a leftover _0_1 unit.",
+    "power-symbol": "A global power symbol needs (power global), one visible power_in pin of length 0 named ~, hidden #PWR, Value equal to the symbol name with do_not_autoplace, no body graphics, and Description matching that net name. PWR_FLAG needs a visible power_out pin with an empty pin name like stock KiCad, is not a global power net, and is excluded from BOM and board. Do not keep a leftover _0_1 unit.",
     "suppress-missing-reason": "A kicad-sym-lint suppression has no reason.",
 }
 
@@ -876,6 +876,13 @@ def terminal_row_findings(symbol, name):
 
 
 POWER_PORT_DESCRIPTION = 'Power symbol creates a global label with name "{0}"'
+SAFE_PORT_DESCRIPTION = "{0} after a safety device (safety contactor, STO output)"
+
+
+def expected_power_port_description(name):
+    if name.endswith("_Safe"):
+        return SAFE_PORT_DESCRIPTION.format(name[: -len("_Safe")])
+    return POWER_PORT_DESCRIPTION.format(name)
 
 
 def prop_hidden(prop):
@@ -960,7 +967,10 @@ def check_power_symbol(symbol, where_file, findings, mode):
         if length is None or not near(fnum(atom(length, 1)), 0.0, 0.05):
             hit("pin-length")
         pname = kid(pin, "name")
-        if atom(pname, 1, "") != "~":
+        if mode == "flag":
+            if atom(pname, 1, "") != "":
+                hit("pin-name")
+        elif atom(pname, 1, "") != "~":
             hit("pin-name")
         number = kid(pin, "number")
         if atom(number, 1, "") != "1":
@@ -989,7 +999,7 @@ def check_power_symbol(symbol, where_file, findings, mode):
         hit("Reference")
     if prop_value(symbol, "Value") != name:
         hit("Value")
-    expected = POWER_PORT_DESCRIPTION.format(name)
+    expected = expected_power_port_description(name)
     if prop_value(symbol, "Description") != expected:
         hit("Description")
     if pin is not None and atom(pin, 1, "") != "power_in":
